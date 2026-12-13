@@ -66,8 +66,8 @@ export function LumenwrightTemperaments() {
                   {temperament.name}
                 </h3>
               </div>
-              <p className="mt-2 text-[13px] font-medium uppercase tracking-[0.14em] text-lumenwright-faint">{temperament.look}</p>
-              <p className="mt-4 text-[15px] leading-7 text-lumenwright-muted">{temperament.body}</p>
+              <p className="mt-2 text-[0.8125rem] font-medium uppercase tracking-[0.14em] text-lumenwright-faint">{temperament.look}</p>
+              <p className="mt-4 text-[0.9375rem] leading-7 text-lumenwright-muted">{temperament.body}</p>
             </Reveal>
           </li>
         ))}
@@ -80,7 +80,7 @@ function Construct({ name, body, color }: { name: string; body: string; color: s
   return (
     <div>
       <p className="font-lumenwright-display text-lg font-medium" style={{ color }}>{name}</p>
-      <p className="mt-1 text-[14px] leading-6 text-lumenwright-muted">{body}</p>
+      <p className="mt-1 text-[0.875rem] leading-6 text-lumenwright-muted">{body}</p>
     </div>
   )
 }
@@ -93,7 +93,7 @@ export function LumenwrightSigns() {
       <SectionHead id="signs-title" eyebrow={s.eyebrow} headline={s.headline} lead={s.lead} />
 
       {/* Column labels for wide screens; each card names its temperaments on phones */}
-      <div aria-hidden className="mt-12 hidden grid-cols-[1.1fr_1fr_1fr] gap-6 px-7 text-[12px] font-semibold uppercase tracking-[0.18em] md:grid">
+      <div aria-hidden className="mt-12 hidden grid-cols-[1.1fr_1fr_1fr] gap-6 px-7 text-[0.75rem] font-semibold uppercase tracking-[0.18em] md:grid">
         <span className="text-lumenwright-faint">Sign</span>
         <span style={{ color: RESOLVE }}>Resolve makes</span>
         <span style={{ color: FURY }}>Fury makes</span>
@@ -110,15 +110,15 @@ export function LumenwrightSigns() {
                   </span>
                   <div>
                     <h3 className="font-lumenwright-display text-xl font-medium text-lumenwright-text">{sign.sign}</h3>
-                    <p className="mt-0.5 text-[14px] text-lumenwright-faint">{sign.pose}</p>
+                    <p className="mt-0.5 text-[0.875rem] text-lumenwright-faint">{sign.pose}</p>
                   </div>
                 </div>
                 <div>
-                  <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] md:sr-only" style={{ color: RESOLVE }}>Resolve</p>
+                  <p className="mb-1 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] md:sr-only" style={{ color: RESOLVE }}>Resolve</p>
                   <Construct {...sign.resolve} color={RESOLVE} />
                 </div>
                 <div>
-                  <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] md:sr-only" style={{ color: FURY }}>Fury</p>
+                  <p className="mb-1 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] md:sr-only" style={{ color: FURY }}>Fury</p>
                   <Construct {...sign.fury} color={FURY} />
                 </div>
               </Reveal>
@@ -126,7 +126,7 @@ export function LumenwrightSigns() {
           )
         })}
       </ul>
-      <Reveal className="mt-6 flex items-start justify-center gap-2.5 text-center text-[15px] leading-7 text-lumenwright-text">
+      <Reveal className="mt-6 flex items-start justify-center gap-2.5 text-center text-[0.9375rem] leading-7 text-lumenwright-text">
         <Zap size={18} aria-hidden className="mt-1 shrink-0 text-lumenwright-resolve" />
         <p className="max-w-xl">{s.charge}</p>
       </Reveal>
@@ -166,7 +166,7 @@ export function LumenwrightHollows() {
             >
               <HollowGlyph decoy={'decoy' in hollow} />
               <h3 className="mt-3 font-lumenwright-display text-lg font-medium text-lumenwright-text">{hollow.name}</h3>
-              <p className="mt-1.5 text-[14px] leading-6 text-lumenwright-muted">{hollow.body}</p>
+              <p className="mt-1.5 text-[0.875rem] leading-6 text-lumenwright-muted">{hollow.body}</p>
             </Reveal>
           </li>
         ))}
@@ -190,7 +190,7 @@ export function LumenwrightRun() {
             <Reveal delay={i * 0.08} className="lumenwright-panel h-full p-6">
               <span className="font-lumenwright-display text-sm font-medium text-lumenwright-resolve">0{i + 1}</span>
               <h3 className="mt-2 font-lumenwright-display text-xl font-medium text-lumenwright-text">{step.title}</h3>
-              <p className="mt-2 text-[14px] leading-6 text-lumenwright-muted">{step.body}</p>
+              <p className="mt-2 text-[0.875rem] leading-6 text-lumenwright-muted">{step.body}</p>
             </Reveal>
           </li>
         ))}
@@ -201,23 +201,23 @@ export function LumenwrightRun() {
           const Icon = PLACE_ICONS[place.id as keyof typeof PLACE_ICONS]
           return (
             <Reveal key={place.id} className="lumenwright-panel p-6">
-              <p className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-lumenwright-faint">
+              <p className="flex items-center gap-2 text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-lumenwright-faint">
                 <Icon size={15} aria-hidden className="text-lumenwright-resolve" />
                 {place.kind}
               </p>
               <h3 className="mt-3 font-lumenwright-display text-xl font-medium text-lumenwright-text">{place.title}</h3>
-              <p className="mt-2 text-[14px] leading-6 text-lumenwright-muted">{place.body}</p>
+              <p className="mt-2 text-[0.875rem] leading-6 text-lumenwright-muted">{place.body}</p>
             </Reveal>
           )
         })}
         <Reveal className="rounded-[18px] border border-lumenwright-resolve/25 bg-lumenwright-resolve/[0.05] p-6">
-          <p className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-lumenwright-faint">
+          <p className="flex items-center gap-2 text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-lumenwright-faint">
             <Armchair size={15} aria-hidden className="text-lumenwright-resolve" />
             <PersonStanding size={15} aria-hidden className="-ml-1 text-lumenwright-resolve" />
             Seated or standing
           </p>
-          <p className="mt-3 text-[14px] leading-6 text-lumenwright-muted">{r.stance}</p>
-          <p className="mt-3 border-t border-lumenwright-resolve/15 pt-3 text-[14px] leading-6 text-lumenwright-text">{r.comfort}</p>
+          <p className="mt-3 text-[0.875rem] leading-6 text-lumenwright-muted">{r.stance}</p>
+          <p className="mt-3 border-t border-lumenwright-resolve/15 pt-3 text-[0.875rem] leading-6 text-lumenwright-text">{r.comfort}</p>
         </Reveal>
       </div>
     </section>

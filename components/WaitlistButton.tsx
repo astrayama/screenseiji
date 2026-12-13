@@ -9,11 +9,16 @@ export default function WaitlistButton({
   appId,
   appName,
   className,
+  meta = 'Free beta',
+  title,
   children,
 }: {
   appId: string
   appName: string
   className?: string
+  /** The line under the dialog's title. */
+  meta?: string
+  title?: string
   children: React.ReactNode
 }) {
   const [open, setOpen] = useState(false)
@@ -23,7 +28,7 @@ export default function WaitlistButton({
       <button type="button" onClick={() => setOpen(true)} className={className}>
         {children}
       </button>
-      <Modal open={open} onClose={() => setOpen(false)} eyebrow="In beta" title={`Join the ${appName} waitlist`}>
+      <Modal open={open} onClose={() => setOpen(false)} meta={meta} title={title ?? `Join the ${appName} waitlist`}>
         <WaitlistForm appId={appId} appName={appName} />
       </Modal>
     </>

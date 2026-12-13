@@ -6,8 +6,9 @@ import { cn } from '@/lib/utils'
 import { liveReading, type LiveFormat, type LiveTierId } from '@/lib/data'
 import { getSlots } from '@/lib/booking'
 import { withPrefilledEmail } from '@/lib/form-emails'
+import { newReference } from '@/lib/payment'
 import { postForm } from '@/lib/postForm'
-import { FIELD, FORM_ERROR, LABEL, PRIMARY_BUTTON } from '@/components/formStyles'
+import { FIELD, FIELD_HINT, FORM_ERROR, LABEL, PRIMARY_BUTTON } from '@/components/formStyles'
 import Honeypot from '@/components/Honeypot'
 import { TEXT_LINK } from '@/components/ui'
 import { useFormDraft } from '@/hooks/useFormDraft'
@@ -58,6 +59,8 @@ export default function BookingForm() {
     notes: '',
   })
   const [website, setWebsite] = useState('') // anti-spam field, never saved in the draft
+  // Ties the Stripe payment to this request (see lib/payment.ts).
+  const [reference] = useState(() => newReference('live'))
 
   const pick = <K extends keyof typeof form>(k: K, value: (typeof form)[K]) => setForm(v => ({ ...v, [k]: value }))
   const set = (k: 'name' | 'email' | 'notes') => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -99,6 +102,7 @@ export default function BookingForm() {
       tier: tier.id,
       start: slot,
       timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      reference,
       name: form.name,
       email: form.email,
       notes: form.notes,
@@ -114,25 +118,25 @@ export default function BookingForm() {
       <div role="status" className="flex flex-col items-center gap-3 py-4 text-center">
         <span aria-hidden className="text-3xl text-orchid">✦</span>
         <p className="font-display text-[2rem] font-medium leading-tight text-plum-900">Request sent.</p>
-        <p className="text-[15px] font-semibold leading-6 text-plum-900">
+        <p className="text-[0.9375rem] font-semibold leading-6 text-plum-900">
           {formatLabel} · {tier.label} · {tier.price}
           <br />
           {fullLabel(slot)} <span className="font-normal text-plum-700">(your time)</span>
         </p>
-        <p className="text-[15px] leading-6 text-plum-700">I’ll reply by email to confirm your time.</p>
+        <p className="text-[0.9375rem] leading-6 text-plum-700">I’ll reply by email to confirm your time.</p>
         {tier.paymentUrl ? (
           <>
             <a
-              href={withPrefilledEmail(tier.paymentUrl, form.email)}
+              href={withPrefilledEmail(tier.paymentUrl, form.email, reference)}
               className={cn(PRIMARY_BUTTON, 'mt-2')}
             >
               Continue to payment
               <ArrowUpRight size={15} aria-hidden />
             </a>
-            <p className="text-[13px] leading-5 text-plum-700">Use the same email at checkout so I can match it to your booking.</p>
+            <p className="text-[0.8125rem] leading-5 text-plum-700">Your email is already filled in at checkout. If you’d rather pay later, nothing is charged until you do.</p>
           </>
         ) : (
-          <p className="text-[15px] leading-6 text-plum-700">I’ll include payment details when I confirm.</p>
+          <p className="text-[0.9375rem] leading-6 text-plum-700">I’ll include payment details when I confirm.</p>
         )}
       </div>
     )
@@ -214,10 +218,12 @@ export default function BookingForm() {
         <div className="flex flex-col gap-2">
           <label htmlFor={`${id}-name`} className={LABEL}>Name</label>
           <input id={`${id}-name`} required autoComplete="name" value={form.name} onChange={set('name')} className={FIELD} placeholder="Your name" />
+          <p id={`${id}-name-hint`} className={FIELD_HINT}>Add your name.</p>
         </div>
         <div className="flex flex-col gap-2">
           <label htmlFor={`${id}-email`} className={LABEL}>Email</label>
           <input id={`${id}-email`} required type="email" autoComplete="email" value={form.email} onChange={set('email')} className={FIELD} placeholder="you@example.com" />
+          <p id={`${id}-email-hint`} className={FIELD_HINT}>Enter an email like you@example.com.</p>
         </div>
       </div>
       <div className="flex flex-col gap-2">
@@ -243,7 +249,7 @@ export default function BookingForm() {
         <p role="alert" className={FORM_ERROR}>{error}</p>
       )}
       <div className="flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[13px] leading-5 text-plum-700">I confirm every request by email.</p>
+        <p className="text-[0.8125rem] leading-5 text-plum-700">I confirm every request by email.</p>
         <button type="submit" disabled={status === 'sending'} className={PRIMARY_BUTTON}>
           {status === 'sending' ? 'Sending…' : 'Request this time'}
           <Send size={14} aria-hidden />

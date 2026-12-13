@@ -1,5 +1,6 @@
-import { AppWindow, ArrowUpRight, CirclePlay, ShoppingBag, Smartphone } from 'lucide-react'
+import { AppWindow, ArrowRight, ArrowUpRight, CirclePlay, ShoppingBag, Smartphone } from 'lucide-react'
 import { CloudBand, FlowerOfLife, Heart, Sparkle } from '@/components/brand/SkyArt'
+import { TarotCardIcon } from '@/components/brand/AppMark'
 import Fit from '@/components/home/Fit'
 import { CONTAINER, TAG } from '@/components/ui'
 import { storeLink, storeSite } from '@/lib/data'
@@ -11,16 +12,6 @@ const SKY =
   'radial-gradient(ellipse 55% 60% at 0% 45%, rgba(233,176,218,0.85), transparent 70%),' +
   'radial-gradient(ellipse 55% 60% at 100% 60%, rgba(221,208,231,0.95), transparent 70%),' +
   'linear-gradient(180deg, #F2C5DF 0%, #F6CDE3 40%, #F0D2E6 100%)'
-
-/** A tarot card with a sparkle on it, in lucide's style, for the Reflect door. */
-function TarotCardIcon({ size = 20 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <rect x="5" y="2" width="14" height="20" rx="2" />
-      <path d="M12 7.5c.4 2.1 1.4 3.1 3.5 3.5-2.1.4-3.1 1.4-3.5 3.5-.4-2.1-1.4-3.1-3.5-3.5 2.1-.4 3.1-1.4 3.5-3.5Z" />
-    </svg>
-  )
-}
 
 const DOOR_ICONS = {
   watch: { icon: <CirclePlay size={20} aria-hidden />, tint: 'bg-glow' },
@@ -52,18 +43,8 @@ export default function Hero() {
 
       <div className={cn(CONTAINER, 'relative text-center')}>
         <h1>
-          <span className="block font-eyebrow text-[11px] font-semibold uppercase tracking-[0.32em] text-plum-900 sm:text-sm sm:tracking-[0.36em]">
-            {hero.eyebrow.map((word, i) => (
-              <span key={word}>
-                {i > 0 && <span aria-hidden className="mx-2 sm:mx-3">✦</span>}
-                {i > 0 && <span className="sr-only">, </span>}
-                {word}
-              </span>
-            ))}
-          </span>
-          <span className="sr-only">: </span>
           <span
-            className="mt-2 block font-display font-semibold leading-[1.02] tracking-[-0.01em] text-plum-900 [text-shadow:0_0_40px_rgba(255,251,253,0.7)]"
+            className="block font-display font-semibold leading-[1.02] tracking-[-0.01em] text-plum-900 [text-shadow:0_0_40px_rgba(255,251,253,0.7)]"
             style={{ fontSize: 'clamp(4rem, 10.5vw, 8.5rem)' }}
           >
             {hero.title}
@@ -82,7 +63,7 @@ export default function Hero() {
           </span>
         </p>
 
-        <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-plum-700 sm:text-lg sm:leading-8">
+        <p className="mx-auto mt-4 max-w-xl text-pretty text-base leading-7 text-plum-700 sm:text-lg sm:leading-8">
           {hero.lead}
           <span className="hidden md:inline">
             <br />
@@ -95,7 +76,7 @@ export default function Hero() {
           href={storeLink('hero')}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-5 inline-flex items-center gap-2 rounded-full border border-white bg-cloud/90 px-4 py-2 text-sm font-bold text-plum-900 shadow-card transition-colors hover:bg-cloud sm:mt-6 sm:px-5 sm:text-[15px]"
+          className="mt-5 inline-flex items-center gap-2 rounded-full border border-white bg-cloud/90 px-4 py-2 text-sm font-bold text-plum-900 shadow-card transition-colors hover:bg-cloud sm:mt-6 sm:px-5 sm:text-[0.9375rem]"
         >
           <ShoppingBag size={16} aria-hidden />
           <span>
@@ -115,7 +96,7 @@ export default function Hero() {
                 <li key={door.id}>
                   <a
                     href={`#${door.id}`}
-                    className="flex h-full flex-col rounded-[1.375rem] border border-white bg-cloud/95 p-4 shadow-float transition-transform duration-300 hover:-translate-y-1 sm:p-5"
+                    className="lift flex h-full flex-col rounded-[1.375rem] bg-cloud/95 p-4 shadow-card sm:p-5"
                   >
                     <span className="flex items-start justify-between gap-2">
                       <span className={cn('flex h-10 w-10 items-center justify-center rounded-full text-plum-900 sm:h-11 sm:w-11', tint)}>
@@ -128,7 +109,7 @@ export default function Hero() {
                     <span className="mt-3 block font-display text-[1.75rem] font-semibold leading-tight text-plum-900 sm:mt-4 sm:text-[2rem]">
                       {door.title}
                     </span>
-                    <span className="mt-1.5 block text-[14.5px] leading-6 text-plum-700">
+                    <span className="mt-1.5 block text-[0.90625rem] leading-6 text-plum-700">
                       <Fit short={door.short} long={door.description} />
                     </span>
                   </a>
@@ -137,6 +118,15 @@ export default function Hero() {
             })}
           </ul>
         </nav>
+
+        {/* A second entrance for business visitors, so they needn't scroll past the tarot */}
+        <p className="mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[0.9375rem] text-plum-900 sm:mt-8">
+          <span>{hero.business.prompt}</span>
+          <a href="/studio" className="inline-flex min-h-11 items-center gap-1 font-bold underline decoration-[1.5px] underline-offset-4 hover:text-plum-700">
+            <Fit short={hero.business.ctaShort} long={hero.business.cta} />
+            <ArrowRight size={15} aria-hidden />
+          </a>
+        </p>
       </div>
     </section>
   )

@@ -1,6 +1,7 @@
 import { intakePackages, type IntakePackageId } from '@/lib/data'
 import { EMAIL_RE, isFlagged, sendToClient, sendToIsa, str, submittedNow } from '@/lib/email'
 import { readingEmails } from '@/lib/form-emails'
+import { isReference } from '@/lib/payment'
 import { SITE_HOST } from '@/lib/site'
 
 // Intake for async tarot readings. Emails the request to Isa and a copy to the
@@ -32,6 +33,7 @@ export async function POST(request: Request) {
     email: str(body.email),
     question: str(body.question),
     notes: pkg.notesField ? str(body.notes) : '',
+    reference: isReference(str(body.reference)) ? str(body.reference) : '',
   }
 
   if (!clean.name || !clean.email || !clean.question) {

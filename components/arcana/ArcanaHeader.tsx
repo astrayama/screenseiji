@@ -38,7 +38,7 @@ export default function ArcanaHeader() {
           <span className="transition-opacity duration-300 group-hover:opacity-80">Arcana</span>
         </Link>
 
-        <nav className="flex items-center gap-4 text-[13px] font-semibold text-arcana-muted sm:gap-7">
+        <nav className="flex items-center gap-4 text-[0.8125rem] font-semibold text-arcana-muted sm:gap-7">
           {LINKS.map(link => (
             <Link
               key={link.href}

@@ -142,7 +142,7 @@ export default function LumenwrightHero() {
             </motion.span>
           </h1>
 
-          <motion.p variants={item} className="mt-6 max-w-lg text-[17px] leading-8 text-lumenwright-muted">
+          <motion.p variants={item} className="mt-6 max-w-lg text-[1.0625rem] leading-8 text-lumenwright-muted">
             {lumenwrightHero.sub}
           </motion.p>
 

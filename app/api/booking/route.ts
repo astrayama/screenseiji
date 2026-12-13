@@ -2,6 +2,7 @@ import { liveReading } from '@/lib/data'
 import { formatSlot, getSlots, isValidTimeZone } from '@/lib/booking'
 import { EMAIL_RE, isFlagged, sendToClient, sendToIsa, str, submittedNow } from '@/lib/email'
 import { bookingEmails } from '@/lib/form-emails'
+import { isReference } from '@/lib/payment'
 import { SITE_HOST } from '@/lib/site'
 
 // Live-reading requests. The requested time is re-checked against Isa's weekly
@@ -53,6 +54,7 @@ export async function POST(request: Request) {
     email: str(body.email),
     notes: str(body.notes),
     timeZone: isValidTimeZone(body.timeZone) ? body.timeZone : null,
+    reference: isReference(str(body.reference)) ? str(body.reference) : '',
   }
 
   if (!clean.name || !clean.email) {
@@ -78,6 +80,7 @@ export async function POST(request: Request) {
     name: clean.name,
     email: clean.email,
     notes: clean.notes,
+    reference: clean.reference,
     submitted: submittedNow(),
     flagged,
   })

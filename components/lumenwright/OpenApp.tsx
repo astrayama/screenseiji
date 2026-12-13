@@ -11,7 +11,7 @@ export function OpenAppButton({ className, label = lumenwrightHero.cta }: { clas
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        'lumenwright-btn inline-flex h-[52px] items-center gap-2.5 px-7 text-[15px] font-semibold transition-transform duration-300 hover:-translate-y-0.5',
+        'lumenwright-btn inline-flex h-[52px] items-center gap-2.5 px-7 text-[0.9375rem] font-semibold transition-transform duration-300 hover:-translate-y-0.5',
         className,
       )}
     >

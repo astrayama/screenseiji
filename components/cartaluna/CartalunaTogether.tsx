@@ -57,13 +57,13 @@ export default function CartalunaTogether() {
             >
               <WayIcon id={way.id} />
               <h3 className="mt-5 font-cartaluna-display text-2xl text-cartaluna-text">{way.title}</h3>
-              <p className="mt-2.5 text-[14px] leading-6 text-cartaluna-muted">{way.body}</p>
+              <p className="mt-2.5 text-[0.875rem] leading-6 text-cartaluna-muted">{way.body}</p>
               {'modes' in way && way.modes && (
                 <dl className="mt-4 w-full space-y-2 text-left">
                   {way.modes.map(mode => (
                     <div key={mode.name} className="rounded-[12px] border border-cartaluna-gold/15 bg-cartaluna-night/40 px-3.5 py-2.5">
-                      <dt className="text-[13px] font-semibold text-cartaluna-gold">{mode.name}</dt>
-                      <dd className="mt-0.5 text-[12.5px] leading-5 text-cartaluna-muted">{mode.body}</dd>
+                      <dt className="text-[0.8125rem] font-semibold text-cartaluna-gold">{mode.name}</dt>
+                      <dd className="mt-0.5 text-[0.78125rem] leading-5 text-cartaluna-muted">{mode.body}</dd>
                     </div>
                   ))}
                 </dl>
@@ -76,12 +76,12 @@ export default function CartalunaTogether() {
       <div className="mt-10 flex flex-col items-center gap-3 text-center">
         <a
           href="#privacy"
-          className="cartaluna-chip inline-flex items-center gap-2 px-4 py-2 text-[13px] font-medium transition-colors hover:bg-cartaluna-gold/15"
+          className="cartaluna-chip inline-flex items-center gap-2 px-4 py-2 text-[0.8125rem] font-medium transition-colors hover:bg-cartaluna-gold/15"
         >
           <LockKeyhole size={15} aria-hidden />
           End-to-end encrypted · how it works
         </a>
-        <p className="text-[13px] text-cartaluna-faint">{t.note}</p>
+        <p className="text-[0.8125rem] text-cartaluna-faint">{t.note}</p>
       </div>
     </section>
   )

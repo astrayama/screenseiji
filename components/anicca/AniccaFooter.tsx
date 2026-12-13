@@ -14,7 +14,7 @@ export default function AniccaFooter() {
       </p>
       <nav
         aria-label="Anicca footer"
-        className="mx-auto mt-4 flex max-w-3xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 text-[13px] font-semibold text-anicca-body"
+        className="mx-auto mt-4 flex max-w-3xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 text-[0.8125rem] font-semibold text-anicca-body"
       >
         <Link href="/apps/anicca" className="transition-colors hover:text-anicca-violet-deep">Anicca</Link>
         <Link href="/apps/anicca/support" className="transition-colors hover:text-anicca-violet-deep">Support</Link>
@@ -28,7 +28,7 @@ export default function AniccaFooter() {
         </a>
         <Link href="/" className="transition-colors hover:text-anicca-violet-deep">Screen Sage</Link>
       </nav>
-      <p className="mt-4 text-[13px] text-anicca-body">
+      <p className="mt-4 text-[0.8125rem] text-anicca-body">
         More from Screen Sage Studios:{' '}
         <Link href="/apps/arcana" className="font-semibold text-anicca-violet-deep transition-colors hover:text-anicca-ink">
           Arcana

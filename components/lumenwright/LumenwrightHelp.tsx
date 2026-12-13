@@ -16,7 +16,7 @@ const FAQ_CLASSES: FaqAccordionClasses = {
   marker: { open: 'text-lumenwright-resolve', closed: 'text-lumenwright-faint/70 group-hover:text-lumenwright-muted' },
   question: { open: 'text-lumenwright-text', closed: 'text-lumenwright-muted group-hover:text-lumenwright-text' },
   toggle: { open: 'rotate-45 text-lumenwright-resolve', closed: 'text-lumenwright-faint/60' },
-  answer: 'pb-6 pl-9 pr-8 text-[14px] leading-7 text-lumenwright-muted',
+  answer: 'pb-6 pl-9 pr-8 text-[0.875rem] leading-7 text-lumenwright-muted',
 }
 
 const CARDS: ContactCard[] = [
@@ -62,7 +62,7 @@ export function LumenwrightHelp() {
       </div>
 
       <h3 className="mt-16 text-center font-lumenwright-display text-2xl font-medium text-lumenwright-text">Still have a question?</h3>
-      <p className="mt-2 text-center text-[14px] text-lumenwright-muted">
+      <p className="mt-2 text-center text-[0.875rem] text-lumenwright-muted">
         Lumenwright is in beta, and every playtest note helps.
       </p>
       <div className="mt-8">

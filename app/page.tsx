@@ -9,8 +9,7 @@ import Practice from '@/components/home/Practice'
 import Reflect from '@/components/home/Reflect'
 import Build from '@/components/home/Build'
 import MeetIsa from '@/components/home/MeetIsa'
-import JoinJourney from '@/components/home/JoinJourney'
-import Contact from '@/components/home/Contact'
+import StayInTouch from '@/components/home/StayInTouch'
 import JsonLd from '@/components/JsonLd'
 import { loadSideQuests } from '@/lib/side-quests/load'
 import { activeByRecency } from '@/lib/side-quests/parse'
@@ -43,8 +42,7 @@ export default function Home() {
         <Build />
         {/* "Now building": a project, never the main quest or a self quest. */}
         <MeetIsa quest={activeByRecency(quests.filter(quest => quest.type === 'dev'))[0]} />
-        <JoinJourney />
-        <Contact />
+        <StayInTouch />
       </main>
       <SiteFooter />
       <AccessibilityPanel />

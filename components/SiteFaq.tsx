@@ -10,7 +10,7 @@ const CLASSES = {
   marker: { open: 'text-plum-500', closed: 'text-plum-500/45 group-hover:text-plum-500' },
   question: { open: 'text-plum-900', closed: 'text-plum-700 group-hover:text-plum-900' },
   toggle: { open: 'rotate-45 text-plum-500', closed: 'text-plum-500/60 group-hover:text-plum-500' },
-  answer: 'pb-6 pl-8 pr-6 text-sm leading-7 text-plum-700 sm:text-[15px]',
+  answer: 'pb-6 pl-8 pr-6 text-sm leading-7 text-plum-700 sm:text-[0.9375rem]',
 }
 
 export default function SiteFaq({ items, idPrefix }: { items: FaqItem[]; idPrefix: string }) {

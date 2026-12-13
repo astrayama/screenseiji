@@ -15,8 +15,8 @@ export default function TestFlightButton({ className }: { className?: string }) 
       )}
     >
       <span className="flex flex-col items-start leading-none">
-        <span className="text-[11px] font-semibold opacity-80">Try the beta on</span>
-        <span className="mt-1 text-[19px] font-bold tracking-tight">TestFlight</span>
+        <span className="text-[0.6875rem] font-semibold opacity-80">Try the beta on</span>
+        <span className="mt-1 text-[1.1875rem] font-bold tracking-tight">TestFlight</span>
       </span>
       <ArrowUpRight size={18} aria-hidden />
     </a>

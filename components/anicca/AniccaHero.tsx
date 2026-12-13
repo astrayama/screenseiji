@@ -61,7 +61,7 @@ export default function AniccaHero() {
           {/* The app's name and headline share one h1 (a plain one, so both
               spans keep their place in the stagger). */}
           <h1>
-            <motion.span variants={item} className="anicca-eyebrow flex items-center gap-3 text-[13px]">
+            <motion.span variants={item} className="anicca-eyebrow flex items-center gap-3 text-[0.8125rem]">
               <ChakraDots size={7} gap={4} breathe={!reduced} />
               {aniccaHero.eyebrow}
             </motion.span>
@@ -69,7 +69,7 @@ export default function AniccaHero() {
 
             <motion.span
               variants={item}
-              className="mt-5 block font-anicca-display text-5xl leading-[1.06] text-anicca-ink sm:text-6xl lg:text-[66px]"
+              className="mt-5 block font-anicca-display text-5xl leading-[1.06] text-anicca-ink sm:text-6xl lg:text-[4.125rem]"
             >
               {aniccaHero.headlineTop}
               <br />
@@ -115,7 +115,7 @@ export default function AniccaHero() {
             <div className={cn('anicca-card p-5 sm:p-6', !reduced && 'animate-anicca-float')}>
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-anicca-muted">Chakra balance</p>
+                  <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-anicca-muted">Chakra balance</p>
                   <p className="mt-1 font-anicca-display text-2xl text-anicca-ink">Your energy</p>
                 </div>
                 <ChakraDots size={5} gap={3} className="mt-2" />
@@ -130,7 +130,7 @@ export default function AniccaHero() {
             className="relative z-10 -mt-7 ml-3 w-fit lg:absolute lg:-bottom-20 lg:-left-12 lg:ml-0 lg:mt-0"
           >
             <div className="anicca-card w-[230px] p-4">
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-anicca-muted">Check-in</p>
+              <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-anicca-muted">Check-in</p>
               <div className="mt-2.5">
                 <EmotionChip emotion={checkin.selected} center="heart" />
               </div>

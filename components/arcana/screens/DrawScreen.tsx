@@ -19,7 +19,7 @@ export default function DrawScreen() {
 
   return (
     <div className="flex flex-1 flex-col items-center pt-6">
-      <div className="whitespace-pre-line text-center font-arcana-display text-[25px] font-medium leading-[1.2]">
+      <div className="whitespace-pre-line text-center font-arcana-display text-[1.5625rem] font-medium leading-[1.2]">
         {m.title}
       </div>
 
@@ -35,7 +35,7 @@ export default function DrawScreen() {
         ))}
       </div>
 
-      <div className="text-center text-[13px] text-arcana-muted">the deck drifts as you tilt the phone</div>
+      <div className="text-center text-[0.8125rem] text-arcana-muted">the deck drifts as you tilt the phone</div>
 
       {/* HOLD ring with a slow-sweeping conic highlight */}
       <div className="relative mt-6 h-[82px] w-[82px]">
@@ -49,12 +49,12 @@ export default function DrawScreen() {
             }}
           />
         )}
-        <div className="flex h-full w-full items-center justify-center rounded-full border-2 border-arcana-gold/60 text-[13px] font-extrabold text-arcana-gold shadow-[0_0_26px_rgba(246,206,85,0.2)]">
+        <div className="flex h-full w-full items-center justify-center rounded-full border-2 border-arcana-gold/60 text-[0.8125rem] font-extrabold text-arcana-gold shadow-[0_0_26px_rgba(246,206,85,0.2)]">
           HOLD
         </div>
       </div>
 
-      <div className="mt-3 text-[11px] tracking-[0.14em] text-arcana-faint">{m.counter}</div>
+      <div className="mt-3 text-[0.6875rem] tracking-[0.14em] text-arcana-faint">{m.counter}</div>
     </div>
   )
 }

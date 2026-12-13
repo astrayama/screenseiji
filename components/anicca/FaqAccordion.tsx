@@ -7,7 +7,7 @@ const CLASSES: FaqAccordionClasses = {
   marker: { open: 'text-anicca-violet', closed: 'text-anicca-lavender group-hover:text-anicca-lilac' },
   question: { open: 'text-anicca-ink', closed: 'text-anicca-ink/80 group-hover:text-anicca-ink' },
   toggle: { open: 'rotate-45 text-anicca-violet', closed: 'text-anicca-muted' },
-  answer: 'pb-6 pl-6 pr-2 text-[14.5px] leading-7 text-anicca-muted sm:pr-8',
+  answer: 'pb-6 pl-6 pr-2 text-[0.90625rem] leading-7 text-anicca-muted sm:pr-8',
 }
 
 // A small filled dot, coloured by the marker classes above

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { CalendarDays, Check, PenLine, Video, type LucideIcon } from 'lucide-react'
 import { useInView } from '@/hooks/useInView'
 import { cn } from '@/lib/utils'
@@ -8,6 +8,8 @@ import Modal from '@/components/Modal'
 import IntakeForm from '@/components/tarot/IntakeForm'
 import BookingForm, { FORMAT_ICONS } from '@/components/tarot/BookingForm'
 import { Sparkle } from '@/components/brand/SkyArt'
+import { SampleReading, Testimonials } from '@/components/Proof'
+import { tarotTestimonials } from '@/lib/proof'
 import { BUTTON_OUTLINE, CARD, CONTAINER, EYEBROW, H2, H3, LEAD, TAG } from '@/components/ui'
 import { intakePackages, liveReading, type IntakePackageId } from '@/lib/data'
 
@@ -18,7 +20,7 @@ const STEPS = [
   },
   {
     title: 'Pay via secure Stripe link',
-    body: 'You go straight to Stripe to pay and complete your order.',
+    body: 'After you send the form, one button takes you to Stripe to pay. Nothing is charged before that.',
   },
   {
     title: 'Receive or book',
@@ -46,7 +48,7 @@ function PackageCard({ icon: Icon, eyebrow, title, description, details, price, 
   return (
     <div
       ref={ref}
-      className={cn(CARD, 'reveal flex h-full flex-col gap-5 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-lilac sm:p-7', inView && 'reveal-in')}
+      className={cn(CARD, 'reveal flex h-full flex-col gap-5 p-6 sm:p-7', inView && 'reveal-in')}
       style={{ transitionDelay: `${index * 80}ms` }}
     >
       <div className="flex items-start justify-between gap-4">
@@ -59,9 +61,9 @@ function PackageCard({ icon: Icon, eyebrow, title, description, details, price, 
         </div>
       </div>
       <div>
-        <p className={TAG}>{eyebrow}</p>
-        <h3 className={cn(H3, 'mt-1.5')}>{title}</h3>
-        <p className="mt-2 text-[15px] leading-6 text-plum-700">{description}</p>
+        <h3 className={H3}>{title}</h3>
+        <p className="mt-1 text-sm font-semibold text-plum-500">{eyebrow}</p>
+        <p className="mt-2 text-[0.9375rem] leading-6 text-plum-700">{description}</p>
       </div>
       {details.length > 0 && (
         <ul className="flex flex-col gap-2">
@@ -90,13 +92,21 @@ export default function Readings() {
   const activePackage = dialog && dialog !== 'live' ? intakePackages[dialog] : null
   const { written, video } = intakePackages
 
+  // The home page's tarot cards link here as /tarot?reading=written (video, live)
+  // and open that reading's form straight away.
+  useEffect(() => {
+    const reading = new URLSearchParams(window.location.search).get('reading')
+    if (reading !== 'written' && reading !== 'video' && reading !== 'live') return
+    const frame = requestAnimationFrame(() => setDialog(reading))
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
   return (
     <section id="tarot" aria-labelledby="tarot-readings-title" className="relative pb-20 pt-16">
       <Sparkle className="right-[8%] top-14 h-5 w-5 text-orchid sm:right-[14%] sm:top-20 sm:h-6 sm:w-6" twinkle />
       <div className={CONTAINER}>
         <div className="max-w-2xl">
-          <p className={EYEBROW}>Readings</p>
-          <h2 id="tarot-readings-title" className={cn(H2, 'mt-3')}>Choose your reading.</h2>
+          <h2 id="tarot-readings-title" className={H2}>Choose your reading.</h2>
           <p className={cn(LEAD, 'mt-4')}>
             Three ways to have your cards read. Pick the one that suits you.
           </p>
@@ -140,7 +150,7 @@ export default function Readings() {
             index={2}
           >
             <div>
-              <p className="text-[13px] font-bold text-plum-900">You pick: voice, video, or VR.</p>
+              <p className="text-[0.8125rem] font-bold text-plum-900">You pick: voice, video, or VR.</p>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {liveReading.formats.map(f => {
                   const Icon = FORMAT_ICONS[f.id]
@@ -155,9 +165,9 @@ export default function Readings() {
                   )
                 })}
               </ul>
-              <ul className="mt-4 flex flex-col divide-y divide-mist rounded-xl border border-mist">
+              <ul className="mt-4 flex flex-col divide-y divide-mist border-y border-mist">
                 {liveReading.tiers.map(t => (
-                  <li key={t.id} className="flex items-center justify-between px-3.5 py-2 text-[13px]">
+                  <li key={t.id} className="flex items-center justify-between py-2 text-[0.8125rem] tabular-nums">
                     <span className="text-plum-700">{t.label}</span>
                     <span className="font-bold text-plum-900">{t.price}</span>
                   </li>
@@ -166,6 +176,9 @@ export default function Readings() {
             </div>
           </PackageCard>
         </div>
+
+        <Testimonials items={tarotTestimonials} className="mt-10" />
+        <SampleReading className="mt-10" />
 
         {/* How it works — the home page links here (/tarot#how-it-works) */}
         <div id="how-it-works" className="mt-10 scroll-mt-24 rounded-[1.375rem] border border-mist bg-cloud/60 p-6 sm:p-8">
@@ -177,7 +190,7 @@ export default function Readings() {
                   {i + 1}
                 </span>
                 <div>
-                  <p className="text-[15px] font-bold text-plum-900">{step.title}</p>
+                  <p className="text-[0.9375rem] font-bold text-plum-900">{step.title}</p>
                   <p className="mt-1 text-sm leading-6 text-plum-700">{step.body}</p>
                 </div>
               </li>
@@ -189,7 +202,7 @@ export default function Readings() {
       <Modal
         open={dialog !== null}
         onClose={close}
-        eyebrow={activePackage ? `${activePackage.eyebrow} · ${activePackage.price}` : liveReading.eyebrow}
+        meta={activePackage ? `${activePackage.eyebrow} · ${activePackage.price}` : liveReading.eyebrow}
         title={activePackage ? activePackage.title : 'Book a live reading'}
         size={dialog === 'live' ? 'lg' : 'md'}
       >

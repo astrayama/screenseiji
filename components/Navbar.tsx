@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Wordmark } from '@/components/brand/SBadge'
-import { reviewsSite, storeLink } from '@/lib/data'
+import { offerings, reviewsSite, storeLink } from '@/lib/data'
 
 // Pages get their own links (each is a search landing page); home sections
 // start with "/" so they also work from sub-pages like /side-quests.
@@ -21,14 +21,15 @@ interface NavLink {
   external?: boolean
 }
 
+// Names come from `offerings` (lib/data.ts), shared with the hero's doors and the footer.
 const NAV: NavLink[] = [
-  { label: 'Watch',    href: '/#watch'   },
-  { label: 'Reviews',  href: reviewsSite.url, external: true },
-  { label: 'Apps',     href: '/apps'     },
-  { label: 'Tarot',    href: '/tarot'    },
-  { label: 'Websites', href: '/studio' },
-  { label: 'Shop',     href: storeLink('nav'), external: true },
-  { label: 'About',    href: '/about'    },
+  { label: offerings.videos.name,   href: offerings.videos.href },
+  { label: 'Reviews',               href: reviewsSite.url, external: true },
+  { label: offerings.apps.name,     href: offerings.apps.href },
+  { label: offerings.tarot.name,    href: offerings.tarot.href },
+  { label: offerings.websites.name, href: offerings.websites.href },
+  { label: 'Shop',                  href: storeLink('nav'), external: true },
+  { label: 'About',                 href: '/about' },
 ]
 
 const SAY_HELLO: NavLink = { label: 'Say hello', href: '/#contact' }
@@ -48,6 +49,31 @@ export default function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  // On the home page, the section in view: "/#watch" lights up while Videos is on screen.
+  const [section, setSection] = useState<string | null>(null)
+  useEffect(() => {
+    if (pathname !== '/') return
+    const targets = ['watch', 'contact'].map(id => document.getElementById(id)).filter((el): el is HTMLElement => !!el)
+    const observer = new IntersectionObserver(
+      entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setSection(entry.target.id)
+          else setSection(current => (current === entry.target.id ? null : current))
+        }
+      },
+      { rootMargin: '-40% 0px -50% 0px' },
+    )
+    targets.forEach(el => observer.observe(el))
+    return () => observer.disconnect()
+  }, [pathname])
+
+  /** This page or a page under it (/apps/arcana is under Apps), or the home section in view. */
+  const isCurrent = (href: string) => {
+    if (href.startsWith('/#')) return pathname === '/' && section === href.slice(2)
+    if (href.startsWith('http')) return false
+    return pathname === href || pathname?.startsWith(`${href}/`)
+  }
 
   const solid = scrolled || menuOpen
   const sayHello = { ...SAY_HELLO, href: SAY_HELLO_HERE[pathname] ?? SAY_HELLO.href }
@@ -72,10 +98,10 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               {...(link.external ? NEW_TAB : {})}
-              aria-current={pathname === link.href ? 'page' : undefined}
+              aria-current={isCurrent(link.href) ? (link.href.startsWith('/#') ? 'location' : 'page') : undefined}
               className={cn(
-                'inline-flex items-center gap-1 whitespace-nowrap text-[15px] font-semibold text-plum-900 decoration-[1.5px] underline-offset-[6px] transition-colors hover:underline',
-                pathname === link.href && 'underline',
+                'inline-flex min-h-11 items-center gap-1 whitespace-nowrap text-[0.9375rem] font-semibold text-plum-900 decoration-[1.5px] underline-offset-[6px] transition-colors hover:underline',
+                isCurrent(link.href) && 'underline',
               )}
             >
               {link.label}
@@ -89,7 +115,8 @@ export default function Navbar() {
           ))}
           <a
             href={sayHello.href}
-            className="ml-1 rounded-full border-[1.5px] border-plum-900 bg-cloud/40 px-5 py-2 text-[15px] font-bold text-plum-900 transition-colors hover:bg-cloud"
+            aria-current={isCurrent(sayHello.href) ? 'location' : undefined}
+            className="ml-1 rounded-full border-[1.5px] border-plum-900 bg-cloud/40 px-5 py-2 text-[0.9375rem] font-bold text-plum-900 transition-colors hover:bg-cloud"
           >
             {sayHello.label}
           </a>
@@ -118,10 +145,10 @@ export default function Navbar() {
                   href={link.href}
                   {...(link.external ? NEW_TAB : {})}
                   onClick={() => setMenuOpen(false)}
-                  aria-current={pathname === link.href ? 'page' : undefined}
+                  aria-current={isCurrent(link.href) ? 'page' : undefined}
                   className={cn(
                     'flex items-center gap-1.5 rounded-xl px-3 py-3 text-base font-semibold text-plum-900 transition-colors hover:bg-blush/50',
-                    pathname === link.href && 'bg-blush/40',
+                    isCurrent(link.href) && 'bg-blush/40',
                   )}
                 >
                   {link.label}

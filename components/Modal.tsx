@@ -3,11 +3,13 @@
 import { useEffect, useId, useRef } from 'react'
 import { X } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { CALM_EYEBROW, EYEBROW } from '@/components/ui'
 
 interface Props {
   open: boolean
   onClose: () => void
+  /** A short line under the title, e.g. "Async · Written". */
+  meta?: string
+  /** Older name for `meta`. */
   eyebrow?: string
   title: string
   size?: 'md' | 'lg'
@@ -19,7 +21,8 @@ interface Props {
 // A native <dialog> shown with showModal(): focus trap, Esc-to-close and the
 // top layer come for free. Content only mounts while open; the longer forms
 // keep a draft (hooks/useFormDraft) so closing by accident loses nothing.
-export default function Modal({ open, onClose, eyebrow, title, size = 'md', tone = 'brand', children }: Props) {
+export default function Modal({ open, onClose, meta: metaProp, eyebrow, title, size = 'md', tone = 'brand', children }: Props) {
+  const meta = metaProp ?? eyebrow
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   // Whether the current press started on the backdrop. Without this, dragging a
@@ -54,22 +57,16 @@ export default function Modal({ open, onClose, eyebrow, title, size = 'md', tone
       {open && (
         <div className="relative p-6 sm:p-8">
           <div className="pr-10">
-            {eyebrow && (
-              tone === 'studio' ? (
-                <p className={CALM_EYEBROW}>{eyebrow}</p>
-              ) : (
-                <p className={EYEBROW}>{eyebrow}</p>
-              )
-            )}
             <h3
               id={titleId}
               className={cn(
-                'mt-2 leading-tight text-plum-900',
+                'leading-tight text-plum-900',
                 tone === 'studio' ? 'text-2xl font-bold' : 'font-display text-[2rem] font-medium',
               )}
             >
               {title}
             </h3>
+            {meta && <p className="mt-2 text-sm text-plum-700">{meta}</p>}
           </div>
           <div className="mt-6">{children}</div>
           {/* Last in DOM order so showModal() focuses the first field, not this. */}
@@ -77,7 +74,7 @@ export default function Modal({ open, onClose, eyebrow, title, size = 'md', tone
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="absolute right-4 top-4 rounded-full p-2 text-plum-700 transition-colors hover:bg-glow hover:text-plum-900 sm:right-5 sm:top-5"
+            className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full text-plum-700 transition-colors hover:bg-glow hover:text-plum-900 sm:right-5 sm:top-5"
           >
             <X size={18} />
           </button>

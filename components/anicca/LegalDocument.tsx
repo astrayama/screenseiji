@@ -6,7 +6,7 @@ const CLASSES: LegalDocumentClasses = {
   title: 'mt-3 font-anicca-display text-4xl leading-[1.1] text-anicca-ink sm:text-5xl',
   effective: 'mt-4 text-sm text-anicca-body',
   sectionTitle: 'font-anicca-display text-2xl text-anicca-ink',
-  paragraph: 'mt-3 text-[15px] leading-7 text-anicca-body',
+  paragraph: 'mt-3 text-[0.9375rem] leading-7 text-anicca-body',
   link:
     'break-words font-semibold text-anicca-violet-deep underline decoration-anicca-lavender underline-offset-4 transition-colors hover:text-anicca-ink hover:decoration-anicca-violet',
   aside: 'anicca-card mt-14 flex flex-wrap items-center justify-between gap-4 p-6',

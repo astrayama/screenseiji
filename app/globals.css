@@ -141,11 +141,26 @@ html:has(dialog[open]) { overflow: hidden; }
 .font-lg body { font-size: 18px; }
 .font-xl body { font-size: 20px; }
 
-/* Hide the Ko-fi overlay wherever KofiWidget sets this attribute (the
-   /apps/* App Store pages) — applies no matter when Ko-fi injects its DOM. */
-body[data-hide-kofi] .floatingchat-container-wrap,
-body[data-hide-kofi] .floatingchat-container-wrap-mobi {
-  display: none !important;
+/* Text that wraps well: no single word left alone on a line, balanced headings. */
+p, li, figcaption, blockquote { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
+
+/* A card that rises a little under the pointer. Motion-gated below. */
+.lift { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-float); }
+
+/* A tarot card's face: a faint inner frame, like the border printed on a card. */
+.tarot-face { position: relative; isolation: isolate; }
+.tarot-face::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(221, 184, 228, 0.9);
+  border-radius: calc(1.125rem - 6px);
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .tarot-face::after { inset: 9px; border-radius: calc(1.375rem - 9px); }
 }
 
 /* ─── Side Quests ────────────────────────────────────── */
@@ -200,8 +215,19 @@ body[data-hide-kofi] .floatingchat-container-wrap-mobi {
 }
 
 /* Motion off (the accessibility panel's toggle, or the OS setting — see
-   useMotionPreference): the sky's sparkles and hearts hold still. */
+   useMotionPreference): the sky's sparkles and hearts hold still, links jump
+   instead of gliding, and nothing slides, rises or fades in. */
 html[data-reduced-motion] :is(.animate-star-twinkle, .animate-float, .animate-spin-slow, .animate-spin-reverse, .animate-march, .animate-caret) { animation: none; }
+html[data-reduced-motion] { scroll-behavior: auto; }
+html[data-reduced-motion] :is(.lift, .reveal, .postit) { transition: none; }
+html[data-reduced-motion] .lift:hover { transform: none; }
+html[data-reduced-motion] [class*='hover:-translate-']:hover { translate: none !important; }
+html[data-reduced-motion] .reveal { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   :is(.animate-star-twinkle, .animate-float, .animate-spin-slow, .animate-spin-reverse, .animate-march, .animate-caret) { animation: none; }
+  :is(.lift, .reveal) { transition: none; }
+  .lift:hover { transform: none; }
+  [class*='hover:-translate-']:hover { translate: none !important; }
+  .reveal { opacity: 1; transform: none; }
 }

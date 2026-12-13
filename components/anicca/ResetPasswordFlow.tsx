@@ -17,10 +17,10 @@ type Step = { kind: 'checking' } | ResetLink | { kind: 'done'; email: string }
 // 16px text: iOS Safari zooms the page into any smaller field when it gets focus.
 const FIELD =
   'w-full rounded-xl border-[1.5px] border-anicca-lavender/60 bg-white px-4 py-3 text-base text-anicca-ink outline-none transition-colors placeholder:text-anicca-faint focus:border-anicca-violet'
-const LABEL = 'text-[13px] font-bold text-anicca-ink'
+const LABEL = 'text-[0.8125rem] font-bold text-anicca-ink'
 const ERROR = 'text-sm leading-6 text-[#B3261E]'
 const BUTTON =
-  'inline-flex w-full items-center justify-center rounded-full bg-anicca-violet px-6 py-3.5 text-[15px] font-bold text-white shadow-[0_10px_24px_-10px_rgba(94,67,166,0.7)] transition-colors hover:bg-anicca-violet-deep disabled:opacity-60'
+  'inline-flex w-full items-center justify-center rounded-full bg-anicca-violet px-6 py-3.5 text-[0.9375rem] font-bold text-white shadow-[0_10px_24px_-10px_rgba(94,67,166,0.7)] transition-colors hover:bg-anicca-violet-deep disabled:opacity-60'
 const TITLE = 'mt-3 font-anicca-display text-4xl leading-[1.1] text-anicca-ink sm:text-[2.75rem]'
 const BODY = 'mt-4 text-base leading-7 text-anicca-body'
 

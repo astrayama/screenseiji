@@ -25,7 +25,7 @@ export function EmotionChip({ emotion, center, selected }: { emotion: string; ce
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-semibold text-anicca-ink',
+        'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.8125rem] font-semibold text-anicca-ink',
         selected
           ? 'border-anicca-violet bg-anicca-lavender/25 shadow-[0_0_0_3px_rgba(196,168,255,0.35)]'
           : 'border-anicca-lavender/50 bg-white',
@@ -54,14 +54,14 @@ export function IntensityDots({ value, size = 10 }: { value: number; size?: numb
 
 function ProPill() {
   return (
-    <span className="rounded-full bg-anicca-violet px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white">
+    <span className="rounded-full bg-anicca-violet px-2 py-0.5 text-[0.625rem] font-bold uppercase tracking-[0.12em] text-white">
       Pro
     </span>
   )
 }
 
 function CardLabel({ children }: { children: React.ReactNode }) {
-  return <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-anicca-muted">{children}</p>
+  return <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-anicca-muted">{children}</p>
 }
 
 // ─── Chakra balance radar ───────────────────────────────────────────────
@@ -152,7 +152,7 @@ export function MapFeelingsCard() {
       className="anicca-card w-full max-w-sm p-6"
     >
       <CardLabel>Map my feelings</CardLabel>
-      <div className="mt-3 rounded-2xl border border-anicca-lavender/40 bg-anicca-bg/70 p-4 text-[15px] leading-6 text-anicca-ink">
+      <div className="mt-3 rounded-2xl border border-anicca-lavender/40 bg-anicca-bg/70 p-4 text-[0.9375rem] leading-6 text-anicca-ink">
         {m.typed}
         <span className="ml-0.5 inline-block h-4 w-px translate-y-0.5 animate-pulse bg-anicca-violet" />
       </div>
@@ -200,7 +200,7 @@ export function CheckInCard() {
       </div>
       <div className="mt-4 border-t border-anicca-lavender/40 pt-4">
         <CardLabel>Note</CardLabel>
-        <p className="mt-2 text-[14px] italic text-anicca-ink/80">{m.note}</p>
+        <p className="mt-2 text-[0.875rem] italic text-anicca-ink/80">{m.note}</p>
       </div>
     </Illustration>
   )
@@ -218,7 +218,7 @@ export function BreakdownCard() {
       <CardLabel>Energy-center breakdown</CardLabel>
       <ul className="mt-4 space-y-3">
         {energyCenters.map((c, i) => (
-          <li key={c.id} className="flex items-center gap-3 text-[13px]">
+          <li key={c.id} className="flex items-center gap-3 text-[0.8125rem]">
             <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: c.color }} />
             <span className="w-[84px] shrink-0 font-semibold text-anicca-ink">{c.name}</span>
             <span className="h-2 flex-1 overflow-hidden rounded-full bg-anicca-lavender/25">
@@ -312,7 +312,7 @@ export function TimelineCard() {
           {m.recent.map(r => {
             const c = energyCenter(r.center)
             return (
-              <li key={r.emotion} className="flex items-center gap-3 py-2.5 text-[13.5px]">
+              <li key={r.emotion} className="flex items-center gap-3 py-2.5 text-[0.84375rem]">
                 <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: c.color }} />
                 <span className="font-bold text-anicca-ink">{r.emotion}</span>
                 <span className="text-anicca-muted">{c.name}</span>
@@ -342,10 +342,10 @@ export function ReflectionCard() {
         <ProPill />
       </div>
       <p className="mt-3 font-anicca-display text-2xl text-anicca-ink">{m.heading}</p>
-      <p className="mt-2 text-[14px] leading-6 text-anicca-ink/80">{m.body}</p>
+      <p className="mt-2 text-[0.875rem] leading-6 text-anicca-ink/80">{m.body}</p>
       <div className="mt-4 rounded-2xl border border-anicca-lavender/40 bg-anicca-bg/70 p-4">
-        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-anicca-violet-deep">{m.practiceLabel}</p>
-        <p className="mt-1.5 text-[14px] leading-6 text-anicca-ink">{m.practice}</p>
+        <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-anicca-violet-deep">{m.practiceLabel}</p>
+        <p className="mt-1.5 text-[0.875rem] leading-6 text-anicca-ink">{m.practice}</p>
       </div>
       <p className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-anicca-muted">
         <Smartphone size={14} strokeWidth={2} className="text-anicca-violet" />
@@ -368,8 +368,8 @@ export function KeepCard() {
           <Bell size={20} strokeWidth={1.75} />
         </span>
         <span className="flex-1">
-          <span className="block text-[15px] font-bold text-anicca-ink">{m.label}</span>
-          <span className="block text-[13px] text-anicca-muted">{m.time}</span>
+          <span className="block text-[0.9375rem] font-bold text-anicca-ink">{m.label}</span>
+          <span className="block text-[0.8125rem] text-anicca-muted">{m.time}</span>
         </span>
         {/* An "on" switch */}
         <span className="relative h-[30px] w-[50px] rounded-full bg-anicca-violet">
@@ -381,7 +381,7 @@ export function KeepCard() {
         <CardLabel>Export</CardLabel>
         <div className="mt-3 space-y-2.5">
           {[
-            { icon: FileBraces, name: 'JSON', note: 'Every check-in, as data', tag: <span className="rounded-full border border-anicca-lavender px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-anicca-violet-deep">Free</span> },
+            { icon: FileBraces, name: 'JSON', note: 'Every check-in, as data', tag: <span className="rounded-full border border-anicca-lavender px-2 py-0.5 text-[0.625rem] font-bold uppercase tracking-[0.12em] text-anicca-violet-deep">Free</span> },
             { icon: FileText, name: 'PDF', note: 'A readable journal', tag: <ProPill /> },
           ].map(row => (
             <div key={row.name} className="flex items-center gap-3 rounded-2xl border border-anicca-lavender/40 bg-anicca-bg/60 px-4 py-3">

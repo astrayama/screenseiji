@@ -11,7 +11,7 @@ export function OpenAppButton({ className, label = cartalunaHero.cta }: { classN
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        'cartaluna-btn-gold inline-flex h-[52px] items-center gap-2.5 px-7 text-[15px] font-semibold transition-transform duration-300 hover:-translate-y-0.5',
+        'cartaluna-btn-gold inline-flex h-[52px] items-center gap-2.5 px-7 text-[0.9375rem] font-semibold transition-transform duration-300 hover:-translate-y-0.5',
         className,
       )}
     >
@@ -26,7 +26,7 @@ export function OpenAppButton({ className, label = cartalunaHero.cta }: { classN
 export function DeviceNote({ className }: { className?: string }) {
   const { note } = cartalunaHero
   return (
-    <ul className={cn('space-y-1.5 text-[13.5px] leading-6 text-cartaluna-muted', className)}>
+    <ul className={cn('space-y-1.5 text-[0.84375rem] leading-6 text-cartaluna-muted', className)}>
       <li className="flex items-start gap-2">
         <RectangleGoggles size={16} aria-hidden className="mt-1 shrink-0 text-cartaluna-gold" />
         {note.headset}

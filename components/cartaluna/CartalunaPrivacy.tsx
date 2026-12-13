@@ -26,7 +26,7 @@ export default function CartalunaPrivacy() {
             <li key={point.title} className="cartaluna-panel p-6">
               <Icon size={20} aria-hidden className="text-cartaluna-gold" />
               <h3 className="mt-4 font-cartaluna-display text-xl leading-snug text-cartaluna-text">{point.title}</h3>
-              <p className="mt-2.5 text-[14px] leading-6 text-cartaluna-muted">{point.body}</p>
+              <p className="mt-2.5 text-[0.875rem] leading-6 text-cartaluna-muted">{point.body}</p>
             </li>
           )
         })}
@@ -41,31 +41,31 @@ export default function CartalunaPrivacy() {
           <dl className="mt-4 space-y-3.5">
             {p.storage.items.map(item => (
               <div key={item.key}>
-                <dt className="font-mono text-[12px] text-cartaluna-glow">{item.key}</dt>
-                <dd className="mt-0.5 text-[13.5px] leading-6 text-cartaluna-muted">{item.what}</dd>
+                <dt className="font-mono text-[0.75rem] text-cartaluna-glow">{item.key}</dt>
+                <dd className="mt-0.5 text-[0.84375rem] leading-6 text-cartaluna-muted">{item.what}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-4 border-t border-cartaluna-gold/15 pt-4 text-[13.5px] leading-6 text-cartaluna-text">
+          <p className="mt-4 border-t border-cartaluna-gold/15 pt-4 text-[0.84375rem] leading-6 text-cartaluna-text">
             {p.storage.clear}
           </p>
         </div>
 
         <div className="flex flex-col gap-5">
           <div className="cartaluna-panel p-6">
-            <p className="text-[13.5px] leading-6 text-cartaluna-muted">{p.relay}</p>
+            <p className="text-[0.84375rem] leading-6 text-cartaluna-muted">{p.relay}</p>
           </div>
           <div className="rounded-[16px] border border-cartaluna-glow/30 bg-cartaluna-glow/[0.06] p-6">
             <h3 className="flex items-center gap-2.5 font-cartaluna-display text-xl text-cartaluna-text">
               <ShieldAlert size={18} aria-hidden className="text-cartaluna-glow" />
               {p.caveat.title}
             </h3>
-            <p className="mt-2.5 text-[13.5px] leading-6 text-cartaluna-muted">{p.caveat.body}</p>
+            <p className="mt-2.5 text-[0.84375rem] leading-6 text-cartaluna-muted">{p.caveat.body}</p>
           </div>
         </div>
       </div>
 
-      <p className="mt-8 text-center text-[13px] leading-6 text-cartaluna-faint">
+      <p className="mt-8 text-center text-[0.8125rem] leading-6 text-cartaluna-faint">
         <Linkified
           text={p.footnote}
           linkClass="text-cartaluna-muted underline decoration-cartaluna-gold/40 underline-offset-4 transition-colors hover:text-cartaluna-text"

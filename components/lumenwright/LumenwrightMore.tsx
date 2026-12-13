@@ -21,7 +21,7 @@ export function LumenwrightDevlog() {
             href={youtube.channelUrl}
             target="_blank"
             rel="me noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-1.5 text-[15px] font-semibold text-lumenwright-text underline decoration-lumenwright-resolve/50 underline-offset-4 transition-colors hover:text-lumenwright-resolve"
+            className="mt-6 inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold text-lumenwright-text underline decoration-lumenwright-resolve/50 underline-offset-4 transition-colors hover:text-lumenwright-resolve"
           >
             {d.more}
             <ArrowUpRight size={16} aria-hidden />
@@ -60,7 +60,7 @@ export function LumenwrightPlanned() {
                 <Sparkles size={16} aria-hidden className="text-lumenwright-resolve" />
                 {planned.title}
               </h3>
-              <p className="mt-2 text-[14px] leading-6 text-lumenwright-muted">{planned.body}</p>
+              <p className="mt-2 text-[0.875rem] leading-6 text-lumenwright-muted">{planned.body}</p>
             </Reveal>
           </li>
         ))}
@@ -90,7 +90,7 @@ export function LumenwrightPrivacy() {
               <Reveal delay={i * 0.08} className="lumenwright-panel h-full p-6">
                 <Icon size={20} aria-hidden className="text-lumenwright-resolve" />
                 <h3 className="mt-4 font-lumenwright-display text-lg font-medium leading-snug text-lumenwright-text">{point.title}</h3>
-                <p className="mt-2 text-[14px] leading-6 text-lumenwright-muted">{point.body}</p>
+                <p className="mt-2 text-[0.875rem] leading-6 text-lumenwright-muted">{point.body}</p>
               </Reveal>
             </li>
           )

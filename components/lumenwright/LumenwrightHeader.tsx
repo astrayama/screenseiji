@@ -42,7 +42,7 @@ export default function LumenwrightHeader() {
           <span className="transition-opacity duration-300 group-hover:opacity-80">Lumenwright</span>
         </Link>
 
-        <nav className="flex items-center gap-5 text-[13px] font-medium text-lumenwright-muted lg:gap-7">
+        <nav className="flex items-center gap-5 text-[0.8125rem] font-medium text-lumenwright-muted lg:gap-7">
           {LINKS.map(link => (
             <a
               key={link.href}
@@ -56,7 +56,7 @@ export default function LumenwrightHeader() {
             href={lumenwrightLinks.appUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="lumenwright-btn inline-flex h-9 items-center gap-1.5 px-4 text-[13px] font-semibold"
+            className="lumenwright-btn inline-flex h-9 items-center gap-1.5 px-4 text-[0.8125rem] font-semibold"
           >
             Open
             <ArrowUpRight size={15} aria-hidden />

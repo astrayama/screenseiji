@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import SiteShell from '@/components/SiteShell'
 import { Sparkle } from '@/components/brand/SkyArt'
-import { CHIP, PAGE_EYEBROW, PAGE_TITLE, PAGE_TITLE_SIZE } from '@/components/ui'
+import { CHIP, PAGE_TITLE, PAGE_TITLE_SIZE } from '@/components/ui'
 
 // Next marks 404s noindex on its own; this also overrides the site-wide
 // "index, follow" (robots and googlebot) so the page doesn't send mixed signals.
@@ -26,11 +26,10 @@ export default function NotFound() {
         <div className="relative">
           <Sparkle className="-top-8 right-2 h-6 w-6 text-orchid sm:right-10" twinkle />
           <Sparkle className="-top-1 right-12 h-3.5 w-3.5 text-lilac sm:right-24" />
-          <p className={PAGE_EYEBROW}>404</p>
           <h1 className={PAGE_TITLE} style={PAGE_TITLE_SIZE}>This page wandered off.</h1>
         </div>
         <p className="mt-6 text-base leading-8 text-plum-700 sm:text-lg">
-          Even the void is pure potential. Try one of these instead:
+          Error 404. Even the void is pure potential. Try one of these instead:
         </p>
         <nav aria-label="Ways on" className="mt-8">
           <ul className="flex flex-wrap gap-3">

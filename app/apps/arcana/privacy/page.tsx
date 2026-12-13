@@ -25,7 +25,7 @@ export default function ArcanaPrivacyPage() {
               {section.title}
             </h2>
             {section.body.map((paragraph, i) => (
-              <p key={i} className="mt-3 text-[15px] leading-7 text-arcana-muted">
+              <p key={i} className="mt-3 text-[0.9375rem] leading-7 text-arcana-muted">
                 {paragraph}
               </p>
             ))}

@@ -1,5 +1,5 @@
 import SiteShell from '@/components/SiteShell'
-import { CARD, CHIP, PAGE_EYEBROW, PAGE_TITLE, PAGE_TITLE_SIZE, SECTION_TITLE, TEXT_LINK } from '@/components/ui'
+import { CARD, CHIP, PAGE_TITLE, PAGE_TITLE_SIZE, SECTION_TITLE, TEXT_LINK } from '@/components/ui'
 import { Sparkle } from '@/components/brand/SkyArt'
 import Philosophy from '@/components/about/Philosophy'
 import JsonLd from '@/components/JsonLd'
@@ -30,7 +30,7 @@ const PILLARS = [
 const SECTION_H2 = cn(SECTION_TITLE, 'scroll-mt-28')
 const CARD_TITLE = 'font-display text-[1.625rem] font-medium leading-tight text-plum-900'
 const CARD_LINK =
-  'inline-flex items-center gap-1.5 self-start text-sm font-bold text-plum-900 decoration-[1.5px] underline-offset-4 hover:underline sm:text-[15px]'
+  'inline-flex items-center gap-1.5 self-start text-sm font-bold text-plum-900 decoration-[1.5px] underline-offset-4 hover:underline sm:text-[0.9375rem]'
 
 export default function AboutPage() {
   return (
@@ -44,7 +44,6 @@ export default function AboutPage() {
       <main className="mx-auto max-w-5xl px-5 pb-24 pt-32 sm:px-8 sm:pt-40">
         <header className="relative max-w-3xl">
           <Sparkle className="-top-6 right-0 h-5 w-5 text-orchid sm:-right-10 sm:h-6 sm:w-6" twinkle />
-          <p className={PAGE_EYEBROW}>{about.eyebrow}</p>
           <h1 className={PAGE_TITLE} style={PAGE_TITLE_SIZE}>{about.title}</h1>
           <p className="mt-6 text-base leading-8 text-plum-700 sm:text-lg">{about.lead}</p>
         </header>

@@ -5,7 +5,10 @@ import Image from 'next/image'
 import Modal from '@/components/Modal'
 import ProjectInquiryForm from '@/components/studio/ProjectInquiryForm'
 import Fit from '@/components/home/Fit'
-import { CALM_BUTTON, CALM_EYEBROW, CALM_H2, CONTAINER, TEXT_LINK } from '@/components/ui'
+import { Testimonials } from '@/components/Proof'
+import { studioTestimonials } from '@/lib/proof'
+import { CloudBand } from '@/components/brand/SkyArt'
+import { CALM_BUTTON, CALM_H2, CONTAINER, TEXT_LINK } from '@/components/ui'
 import { build } from '@/lib/home-content'
 import { track } from '@/lib/track'
 import { cn } from '@/lib/utils'
@@ -15,8 +18,9 @@ import formlessShot from '@/public/work/formless-guide.jpg'
 const SHOTS = { arcana: arcanaShot, formless: formlessShot }
 
 // Websites for small businesses, by Screen Sage Studios — in the calm skin:
-// cloud white, Nunito headings, thin lilac rules, no decoration. /studio
-// (Studio Services) has the full pitch.
+// cloud white, Nunito headings, thin lilac rules. One thing carries over from
+// the sky so it reads as the same studio in a quieter room: the cloud edge it
+// steps out of. /studio has the full pitch.
 export default function Build() {
   const [formOpen, setFormOpen] = useState(false)
 
@@ -26,12 +30,13 @@ export default function Build() {
   }
 
   return (
-    <section id="build" aria-labelledby="build-title" className="border-y border-mist bg-cloud py-10 sm:py-20">
-      <div className={cn(CONTAINER, 'grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-x-14 lg:gap-y-7')}>
+    <section id="build" aria-labelledby="build-title" className="relative border-b border-mist bg-cloud pb-10 pt-24 sm:pb-20 sm:pt-32">
+      {/* The sky's cloud edge, flipped, so the band reads as stepping out of the clouds */}
+      <CloudBand className="bottom-auto! top-0 h-20 -scale-y-100 opacity-70 sm:h-28" />
+      <div className={cn(CONTAINER, 'relative grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-x-14 lg:gap-y-7')}>
         <div>
-          <p className={CALM_EYEBROW}>{build.eyebrow}</p>
-          <h2 id="build-title" className={cn(CALM_H2, 'mt-3')}>{build.title}</h2>
-          <p className="mt-4 text-base leading-7 text-plum-700 sm:text-[17px] sm:leading-[1.75]">
+          <h2 id="build-title" className={CALM_H2}>{build.title}</h2>
+          <p className="mt-4 max-w-[60ch] text-base leading-7 text-plum-700 sm:text-[1.0625rem] sm:leading-[1.75]">
             <Fit short={build.short} long={build.lead} />
           </p>
         </div>
@@ -48,7 +53,7 @@ export default function Build() {
                 >
                   <Image
                     src={SHOTS[work.image]}
-                    alt={`The ${work.name} website`}
+                    alt={`${work.name} website`}
                     sizes="(min-width: 1024px) 290px, (min-width: 640px) 45vw, 120px"
                     placeholder="blur"
                     className="aspect-[16/10] w-full rounded-lg border border-mist object-cover transition-opacity group-hover:opacity-90"
@@ -56,6 +61,7 @@ export default function Build() {
                   <span className="block sm:mt-3">
                     <span className="block text-lg font-bold text-plum-900 group-hover:underline">{work.name}</span>
                     <span className="mt-1 block text-sm leading-6 text-plum-700">
+                      <span className="font-bold text-plum-900">{work.kind}.</span>{' '}
                       <Fit short={work.short} long={work.description} />
                     </span>
                   </span>
@@ -63,6 +69,7 @@ export default function Build() {
               </li>
             )
           })}
+          <li className="text-sm leading-6 text-plum-700 sm:col-span-2">{build.thisSite}</li>
         </ul>
 
         <div>
@@ -70,20 +77,21 @@ export default function Build() {
             <button type="button" onClick={openForm} className={cn(CALM_BUTTON, 'w-full py-3.5 sm:w-auto')}>
               {build.cta}
             </button>
-            <a href="/studio" className={cn(TEXT_LINK, 'hidden text-[15px] sm:inline')}>
+            <a href="/studio" className={cn(TEXT_LINK, 'hidden text-[0.9375rem] sm:inline')}>
               {build.more}
             </a>
           </div>
-          <p className="mt-3 text-center text-sm text-plum-700 sm:text-left">
+          <p className="mt-3 max-w-[60ch] text-center text-sm leading-6 text-plum-700 sm:text-left">
             {build.note}{' '}
             <a href="/studio" className={cn(TEXT_LINK, 'sm:hidden')}>
               {build.moreShort}
             </a>
           </p>
+          <Testimonials items={studioTestimonials.slice(0, 2)} tone="calm" className="mt-8" />
         </div>
       </div>
 
-      <Modal open={formOpen} onClose={() => setFormOpen(false)} eyebrow="Screen Sage Studios" title={build.cta} size="lg" tone="studio">
+      <Modal open={formOpen} onClose={() => setFormOpen(false)} meta="Screen Sage Studios" title={build.cta} size="lg" tone="studio">
         <ProjectInquiryForm />
       </Modal>
     </section>
