@@ -23,14 +23,14 @@ function QuickLogVignette() {
         ⌕ <span className="text-arcana-text">The Moon</span>
         <span aria-hidden className="h-4 w-px animate-pulse bg-arcana-purple" />
       </div>
-      <div className="mt-3 flex rounded-[13px] border border-arcana-field bg-[#252537]/60 p-[3px] text-[13px] font-bold">
+      <div className="mt-3 flex rounded-[13px] border border-arcana-field bg-[#252537]/60 p-[3px] text-[0.8125rem] font-bold">
         <div className="flex-1 rounded-[10px] bg-arcana-purple/25 py-2 text-center text-arcana-purple-soft">↑ Upright</div>
         <div className="flex-1 py-2 text-center text-arcana-muted">↓ Reversed</div>
       </div>
       <div className="mt-3 rounded-[13px] border border-arcana-field bg-[#252537]/60 px-3.5 py-3 text-sm text-arcana-faint">
         What does it stir up?…
       </div>
-      <div className="arcana-btn-gold arcana-shimmer mt-4 p-[14px] text-center text-[15px] font-extrabold">
+      <div className="arcana-btn-gold arcana-shimmer mt-4 p-[14px] text-center text-[0.9375rem] font-extrabold">
         Save to ledger ✦
       </div>
     </div>
@@ -67,9 +67,9 @@ function FlipVisual() {
         transition={{ duration: 0.6, delay: reduced ? 0 : 1.1, ease: EASE }}
         className="arcana-glass max-w-[230px] p-5"
       >
-        <p className="text-[13px] font-bold text-arcana-purple-soft">{hint.lead}</p>
-        <p className="mt-2 text-[13px] leading-6 text-arcana-muted">{hint.body}</p>
-        <p className="mt-3 border-t border-arcana-stroke/40 pt-3 text-[11.5px] font-bold tracking-wide text-arcana-faint">
+        <p className="text-[0.8125rem] font-bold text-arcana-purple-soft">{hint.lead}</p>
+        <p className="mt-2 text-[0.8125rem] leading-6 text-arcana-muted">{hint.body}</p>
+        <p className="mt-3 border-t border-arcana-stroke/40 pt-3 text-[0.71875rem] font-bold tracking-wide text-arcana-faint">
           {hint.keywords}
         </p>
       </motion.div>
@@ -98,7 +98,7 @@ function SpreadVisual() {
           transition={{ duration: 0.55, delay: reduced ? 0 : i * 0.12, ease: EASE }}
           className="text-center"
         >
-          <div className={cn('arcana-eyebrow mb-2 text-[10px]', !pos.glow && 'text-arcana-faint')}>
+          <div className={cn('arcana-eyebrow mb-2 text-[0.625rem]', !pos.glow && 'text-arcana-faint')}>
             {pos.label}
           </div>
           <TarotCard
@@ -109,7 +109,7 @@ function SpreadVisual() {
             className="h-[140px] w-[84px] sm:h-[160px] sm:w-[96px]"
             style={pos.glow && !reduced ? { animation: 'arcana-glow 6s ease-in-out infinite' } : undefined}
           />
-          <div className="mt-2 text-[12.5px] font-bold">{pos.name}</div>
+          <div className="mt-2 text-[0.78125rem] font-bold">{pos.name}</div>
         </motion.div>
       ))}
     </div>

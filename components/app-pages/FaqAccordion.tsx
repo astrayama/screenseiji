@@ -59,7 +59,7 @@ function FaqPanel({
         </span>
         <span
           className={cn(
-            'flex-1 text-[15px] font-bold transition-colors duration-200',
+            'flex-1 text-[0.9375rem] font-bold transition-colors duration-200',
             open ? classes.question.open : classes.question.closed,
           )}
         >

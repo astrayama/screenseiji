@@ -5,11 +5,11 @@ import { ChevronDown, Send } from 'lucide-react'
 import { postForm } from '@/lib/postForm'
 import { track } from '@/lib/track'
 import { cn } from '@/lib/utils'
-import { FIELD, FORM_ERROR, LABEL, NEUTRAL_BUTTON } from '@/components/formStyles'
+import { FIELD, FIELD_HINT, FORM_ERROR, LABEL, NEUTRAL_BUTTON } from '@/components/formStyles'
 import Honeypot from '@/components/Honeypot'
 import { useFormDraft } from '@/hooks/useFormDraft'
 import {
-  projectPackages, projectTimelines, projectTypes,
+  projectPackages, projectTimelines, projectTypes, studio,
   type ProjectPackage, type ProjectTimeline, type ProjectType,
 } from '@/lib/data'
 
@@ -76,7 +76,7 @@ export default function ProjectInquiryForm() {
       <div role="status" className="flex flex-col items-center gap-3 py-4 text-center">
         <p className="text-2xl font-bold text-plum-900">Got it, thank you.</p>
         <p className="text-sm leading-6 text-plum-700">
-          I’ll reply to <span className="font-bold text-plum-900">{form.email}</span> with next steps.
+          I’ll reply to <span className="font-bold text-plum-900">{form.email}</span>{studio.replyTime ? ` ${studio.replyTime}` : ''} with next steps.
         </p>
       </div>
     )
@@ -88,10 +88,12 @@ export default function ProjectInquiryForm() {
         <div className="flex flex-col gap-2">
           <label htmlFor={`${id}-name`} className={LABEL}>Name</label>
           <input id={`${id}-name`} required autoComplete="name" value={form.name} onChange={set('name')} className={STUDIO_FIELD} placeholder="Your name" />
+          <p id={`${id}-name-hint`} className={FIELD_HINT}>Add your name.</p>
         </div>
         <div className="flex flex-col gap-2">
           <label htmlFor={`${id}-email`} className={LABEL}>Email</label>
           <input id={`${id}-email`} required type="email" autoComplete="email" value={form.email} onChange={set('email')} className={STUDIO_FIELD} placeholder="you@example.com" />
+          <p id={`${id}-email-hint`} className={FIELD_HINT}>Enter an email like you@example.com.</p>
         </div>
         <div className="flex flex-col gap-2">
           <label htmlFor={`${id}-business`} className={LABEL}>Business <Optional /></label>
@@ -119,12 +121,13 @@ export default function ProjectInquiryForm() {
           className={`${STUDIO_FIELD} resize-none`}
           placeholder="What do you do, and what should the site help you with?"
         />
+        <p id={`${id}-message-hint`} className={FIELD_HINT}>Write a few words here.</p>
       </div>
       {error && (
         <p role="alert" className={FORM_ERROR}>{error}</p>
       )}
       <div className="flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs leading-5 text-plum-500">No commitment. I’ll reply with next steps.</p>
+        <p className="text-xs leading-5 text-plum-500">No commitment. I’ll reply{studio.replyTime ? ` ${studio.replyTime}` : ''} with next steps.</p>
         <button type="submit" disabled={status === 'sending'} className={NEUTRAL_BUTTON}>
           {status === 'sending' ? 'Sending…' : 'Send inquiry'}
           <Send size={13} />

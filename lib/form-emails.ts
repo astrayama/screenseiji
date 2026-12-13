@@ -27,11 +27,21 @@ export function escapeHtml(value: string) {
     .replace(/'/g, '&#39;')
 }
 
-/** A Stripe Payment Link with the checkout email filled in, so the payment matches the request. */
-export function withPrefilledEmail(url: string, email: string) {
+/**
+ * A Stripe Payment Link with the checkout email filled in and, when there is
+ * one, the request's reference as client_reference_id, so the payment matches
+ * the request.
+ */
+export function withPrefilledEmail(url: string, email: string, reference?: string) {
   const link = new URL(url)
   link.searchParams.set('prefilled_email', email)
+  if (reference) link.searchParams.set('client_reference_id', reference)
   return link.toString()
+}
+
+/** How Isa matches a payment to this request. */
+function matchBy(reference?: string) {
+  return reference ? `Match the payment by its reference, ${reference} (or by email).` : 'Match the payment by email.'
 }
 
 // ─── Layout ─────────────────────────────────────────────────────────────────
@@ -147,13 +157,15 @@ export interface ReadingInput {
   email: string
   question: string
   notes: string
+  /** The reference also sent to Stripe as client_reference_id, if the browser made one. */
+  reference?: string
   /** When it arrived, already formatted in Isa's timezone. */
   submitted: string
   flagged: boolean
 }
 
 export function readingEmails(input: ReadingInput): FormEmails {
-  const { host, pkg, name, email, question, notes, submitted, flagged } = input
+  const { host, pkg, name, email, question, notes, reference, submitted, flagged } = input
   const due = `Within ${pkg.turnaroundHours} hours of payment`
   const packageLine = [`${pkg.title} · ${pkg.price} ${pkg.priceUnit}`, ...pkg.details].join(' · ')
 
@@ -167,7 +179,7 @@ export function readingEmails(input: ReadingInput): FormEmails {
       ...(pkg.notesField ? [{ label: 'Anything Isa should know', quote: notes || BLANK }] : []),
       {
         p: pkg.paymentUrl
-          ? 'They were sent to the Stripe payment link next, with this email filled in. Match the payment by email.'
+          ? `They were offered the Stripe payment link next, with this email filled in. ${matchBy(reference)}`
           : 'No Stripe payment link is set for this package yet. Reply with payment details.',
         muted: true,
       },
@@ -188,7 +200,7 @@ export function readingEmails(input: ReadingInput): FormEmails {
             {
               p: 'If you haven’t paid yet, you can do it here. Please use this same email address at checkout so I can match your payment to your question.',
             },
-            { button: `Pay ${pkg.price}`, href: withPrefilledEmail(pkg.paymentUrl, email) },
+            { button: `Pay ${pkg.price}`, href: withPrefilledEmail(pkg.paymentUrl, email, reference) },
             { p: `Your reading arrives within ${pkg.turnaroundHours} hours of payment.` },
           ]
         : [{ p: `I’ll email you payment details soon. Your reading arrives within ${pkg.turnaroundHours} hours of payment.` }]),
@@ -213,12 +225,14 @@ export interface BookingInput {
   name: string
   email: string
   notes: string
+  /** The reference also sent to Stripe as client_reference_id, if the browser made one. */
+  reference?: string
   submitted: string
   flagged: boolean
 }
 
 export function bookingEmails(input: BookingInput): FormEmails {
-  const { host, format, tier, isaTime, theirTime, name, email, notes, submitted, flagged } = input
+  const { host, format, tier, isaTime, theirTime, name, email, notes, reference, submitted, flagged } = input
 
   const isa = toIsa({
     subject: `[Live reading] ${isaTime} — ${format}, ${tier.label} — ${name}`,
@@ -240,7 +254,7 @@ export function bookingEmails(input: BookingInput): FormEmails {
       { label: 'Their question / notes', quote: notes || BLANK },
       {
         p: tier.paymentUrl
-          ? `They were offered the ${tier.price} Stripe payment link, with this email filled in. Match the payment by email.`
+          ? `They were offered the ${tier.price} Stripe payment link, with this email filled in. ${matchBy(reference)}`
           : `No Stripe link is set for this length yet. Include payment details (${tier.price}) when you confirm.`,
         muted: true,
       },
@@ -264,7 +278,7 @@ export function bookingEmails(input: BookingInput): FormEmails {
             {
               p: 'If you haven’t paid yet, you can do it here. Please use this same email address at checkout so I can match your payment to your booking.',
             },
-            { button: `Pay ${tier.price}`, href: withPrefilledEmail(tier.paymentUrl, email) },
+            { button: `Pay ${tier.price}`, href: withPrefilledEmail(tier.paymentUrl, email, reference) },
           ]
         : [{ p: `I’ll include payment details (${tier.price}) when I confirm.` }]),
     ],

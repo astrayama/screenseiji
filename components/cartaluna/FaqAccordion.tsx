@@ -7,7 +7,7 @@ const CLASSES: FaqAccordionClasses = {
   marker: { open: 'text-cartaluna-gold', closed: 'text-cartaluna-faint/70 group-hover:text-cartaluna-muted' },
   question: { open: 'text-cartaluna-text', closed: 'text-cartaluna-muted group-hover:text-cartaluna-text' },
   toggle: { open: 'rotate-45 text-cartaluna-gold', closed: 'text-cartaluna-faint/60' },
-  answer: 'pb-6 pl-9 pr-8 text-[14px] leading-7 text-cartaluna-muted',
+  answer: 'pb-6 pl-9 pr-8 text-[0.875rem] leading-7 text-cartaluna-muted',
 }
 
 export default function CartalunaFaqAccordion() {

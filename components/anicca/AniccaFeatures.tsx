@@ -51,7 +51,7 @@ function FeatureBlock({ feature, index }: { feature: AniccaFeature; index: numbe
           <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: accent }} />
           {feature.eyebrow}
           {feature.pro && (
-            <span className="rounded-full bg-anicca-violet px-2 py-0.5 text-[10px] tracking-[0.12em] text-white">Pro</span>
+            <span className="rounded-full bg-anicca-violet px-2 py-0.5 text-[0.625rem] tracking-[0.12em] text-white">Pro</span>
           )}
         </p>
         <h2 className="mt-4 font-anicca-display text-4xl leading-[1.12] text-anicca-ink sm:text-5xl">{feature.headline}</h2>

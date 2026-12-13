@@ -1,3 +1,14 @@
+// ─── Offerings ─────────────────────────────────────────────────────────────
+// The one set of names for what the studio offers. The navbar, the footer,
+// the home page's doors and the About page all read these, so a visitor never
+// has to translate between them.
+export const offerings = {
+  videos: { name: 'Videos', href: '/#watch' },
+  apps: { name: 'Apps', href: '/apps' },
+  tarot: { name: 'Tarot', href: '/tarot' },
+  websites: { name: 'Websites', href: '/studio' },
+} as const
+
 // The four pillars, ordered as a journey: watch → go deeper → practice → rest.
 // Each pillar gets exactly one call to action.
 export const services = [
@@ -15,15 +26,15 @@ export const services = [
     title: 'Tarot readings',
     description:
       'I read tarot as a symbolic language for self-reflection, to help you see what you already know. Written, recorded, or live.',
-    cta: { label: 'Book a reading', href: '#tarot' },
+    cta: { label: 'Book a reading', href: offerings.tarot.href },
   },
   {
     icon: '∞',
     step: 'Practice daily',
-    title: 'Software for seekers',
+    title: 'Apps for seekers',
     description:
       'Indie apps and web tools built on philosophy, from the Norse world tree to Buddhist impermanence. Each one is named for the idea behind it.',
-    cta: { label: 'Try the apps', href: '#apps' },
+    cta: { label: 'Try the apps', href: offerings.apps.href },
   },
   {
     icon: '🎮',
@@ -291,7 +302,7 @@ export type AppStatus = 'live' | 'beta' | 'lab'
 export const appStatusLabel: Record<AppStatus, string> = {
   live: 'Out now',
   beta: 'In beta',
-  lab: 'In the lab',
+  lab: 'Coming later',
 }
 
 /** A labelled link, for apps with more than one public version. */
@@ -340,11 +351,11 @@ export const apps: AppNode[] = [
     platform: 'Web',
     href: YGGDRASIL_MVP,
     links: [
-      { label: 'MVP', href: YGGDRASIL_MVP },
-      { label: 'v1 (in development)', href: YGGDRASIL_V1 },
+      { label: 'Try the early version', href: YGGDRASIL_MVP },
+      { label: 'Preview the next version', href: YGGDRASIL_V1 },
     ],
     status: 'beta',
-    statusNote: 'In beta: join the waitlist',
+    statusNote: 'In beta: the early version is open now',
     waitlist: true,
   },
   {
@@ -362,10 +373,10 @@ export const apps: AppNode[] = [
   {
     id: 'cartaluna',
     name: 'Carta Luna',
-    concept: 'Card of the moon · mixed-reality tarot in WebXR',
+    concept: 'Card of the moon · mixed-reality tarot',
     summary:
       'A mixed-reality tarot reading for Meta Quest 3, in the Quest Browser: the deck appears on your real table, you shuffle and draw with your hands, and friends can join in or watch from a phone or computer.',
-    platform: 'WebXR',
+    platform: 'Meta Quest 3',
     href: '/apps/cartaluna',
     status: 'beta',
     statusNote: 'In beta: open it in the Quest Browser',
@@ -374,10 +385,10 @@ export const apps: AppNode[] = [
   {
     id: 'lumenwright',
     name: 'Lumenwright',
-    concept: 'Maker of light · VR & AR',
+    concept: 'Maker of light · a hand-tracked game',
     summary:
       'A hand-tracked game for Meta Quest 3, in the Quest Browser: make hand signs to form constructs of hard light and hold off waves of Hollows, in your own room or a virtual arena.',
-    platform: 'VR & AR',
+    platform: 'Meta Quest 3',
     href: '/apps/lumenwright',
     status: 'beta',
     statusNote: 'In beta: open it in the Quest Browser',
@@ -400,7 +411,7 @@ export const apps: AppNode[] = [
     name: 'Kairos',
     concept: 'Greek sacred time · iOS scheduling & timing',
     summary: 'A tool for scheduling and timing, named for the Greek idea of the right moment.',
-    platform: 'iOS',
+    platform: 'iPhone',
     status: 'lab',
   },
   {
@@ -568,6 +579,8 @@ export const studio = {
     ['Anything not listed', 'Quoted separately, first'],
   ] as [label: string, term: string][],
   payment: 'Payment by Stripe invoice or payment link.',
+  /** How soon Isa replies to a project inquiry. Shown once set. */
+  replyTime: 'within 48 hours' as string | null,
 }
 
 /** The contact form's package choices on /studio. */

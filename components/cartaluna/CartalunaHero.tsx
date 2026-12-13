@@ -71,7 +71,7 @@ function TableSpread() {
                 </motion.div>
               )}
               {/* The spot's name, set into the cloth */}
-              <span className="mt-3 font-cartaluna-display text-[12px] italic tracking-wide text-cartaluna-gold/70 sm:text-[13px]">
+              <span className="mt-3 font-cartaluna-display text-[0.75rem] italic tracking-wide text-cartaluna-gold/70 sm:text-[0.8125rem]">
                 {spot.label}
               </span>
             </div>
@@ -84,7 +84,7 @@ function TableSpread() {
         initial={reduced ? false : { opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: reduced ? 0 : 2.5, ease: EASE }}
-        className="cartaluna-panel mx-auto -mt-3 w-fit px-4 py-2 text-center text-[12.5px] text-cartaluna-text"
+        className="cartaluna-panel mx-auto -mt-3 w-fit px-4 py-2 text-center text-[0.78125rem] text-cartaluna-text"
       >
         <span className="text-cartaluna-gold">Present</span> · The Star, upright
       </motion.p>
@@ -131,7 +131,7 @@ export default function CartalunaHero() {
             </motion.span>
           </h1>
 
-          <motion.p variants={item} className="mt-6 max-w-lg text-[17px] leading-8 text-cartaluna-muted">
+          <motion.p variants={item} className="mt-6 max-w-lg text-[1.0625rem] leading-8 text-cartaluna-muted">
             {cartalunaHero.sub}
           </motion.p>
 

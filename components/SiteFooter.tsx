@@ -1,7 +1,7 @@
 import { Wordmark } from '@/components/brand/SBadge'
 import { CloudBand, Sparkle } from '@/components/brand/SkyArt'
 import { OpenAccessibilityButton } from '@/components/AccessibilityPanel'
-import { reviewsSite, socialLinks, storeLink, type SocialLink } from '@/lib/data'
+import { offerings, reviewsSite, socialLinks, storeLink, type SocialLink } from '@/lib/data'
 import { cn } from '@/lib/utils'
 
 // Every page links to every main page from here — the paths search engines
@@ -12,9 +12,9 @@ const [gumroad, kofi] = socialLinks.shop
 
 const PAGES_NAV = [
   { label: 'About', href: '/about' },
-  { label: 'Apps', href: '/apps' },
-  { label: 'Tarot', href: '/tarot' },
-  { label: 'Websites', href: '/studio' },
+  { label: offerings.apps.name, href: offerings.apps.href },
+  { label: offerings.tarot.name, href: offerings.tarot.href },
+  { label: offerings.websites.name, href: offerings.websites.href },
   { label: 'Reviews', href: reviewsSite.url, external: true },
   { label: 'Side Quests', href: '/side-quests' },
   { label: 'Shop', href: storeLink('footer'), external: true },
@@ -22,7 +22,8 @@ const PAGES_NAV = [
 
 const SOCIALS: SocialLink[] = [...socialLinks.content, ...socialLinks.listen]
 
-const LINK = 'underline decoration-1 underline-offset-[5px] transition-colors hover:text-plum-900'
+// Every link is at least 44px tall, for thumbs.
+const LINK = 'inline-flex min-h-11 items-center underline decoration-1 underline-offset-[5px] transition-colors hover:text-plum-900'
 
 function externalRel(link: SocialLink) {
   return link.profile ? 'me noopener noreferrer' : 'noopener noreferrer'
@@ -46,13 +47,13 @@ export default function SiteFooter() {
         <p className="mt-3 font-display text-xl italic text-plum-900">Thanks for stopping by.</p>
 
         <nav aria-label="Site" className="mt-7">
-          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[15px] font-bold text-plum-900">
+          <ul className="flex flex-wrap items-center justify-center gap-x-6 text-[0.9375rem] font-bold text-plum-900">
             {PAGES_NAV.map(link => (
               <li key={link.href}>
                 <a
                   href={link.href}
                   {...(link.external && { target: '_blank', rel: 'noopener noreferrer' })}
-                  className="decoration-[1.5px] underline-offset-[5px] hover:underline"
+                  className="inline-flex min-h-11 items-center decoration-[1.5px] underline-offset-[5px] hover:underline"
                 >
                   {link.label}
                 </a>
@@ -61,7 +62,7 @@ export default function SiteFooter() {
           </ul>
         </nav>
 
-        <ul aria-label="Screen Sage elsewhere" className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[15px] text-plum-700">
+        <ul aria-label="Screen Sage elsewhere" className="mt-4 flex flex-wrap items-center justify-center gap-x-5 text-[0.9375rem] text-plum-700">
           {SOCIALS.map(link => (
             <li key={link.href}>
               <a href={link.href} target="_blank" rel={externalRel(link)} className={LINK}>
@@ -71,7 +72,7 @@ export default function SiteFooter() {
           ))}
         </ul>
 
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-plum-700">
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 text-sm text-plum-700">
           <a href={kofi.href} target="_blank" rel={externalRel(kofi)} className={LINK}>
             <span className="sm:hidden">Ko-fi</span>
             <span className="hidden sm:inline">Support me on Ko-fi</span>
@@ -80,7 +81,7 @@ export default function SiteFooter() {
           <a href="/sanctum" className={LINK}>The Sanctum</a>
           <OpenAccessibilityButton className={cn(LINK, 'cursor-pointer')} />
           <a href="/privacy" className={LINK}>Privacy</a>
-          <p className="w-full sm:w-auto">© {new Date().getFullYear()} Screen Sage Studios · @screenseiji</p>
+          <p className="w-full py-3 sm:w-auto">© {new Date().getFullYear()} Screen Sage Studios · @screenseiji</p>
         </div>
       </div>
     </footer>

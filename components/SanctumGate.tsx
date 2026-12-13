@@ -149,7 +149,7 @@ export default function SanctumGate() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={cn(CARD, 'flex items-center gap-3 px-6 py-4 text-[15px] font-bold text-plum-900 transition-transform hover:-translate-y-0.5')}
+                    className={cn(CARD, 'flex items-center gap-3 px-6 py-4 text-[0.9375rem] font-bold text-plum-900 transition-transform hover:-translate-y-0.5')}
                   >
                     {link.label}
                     <ExternalLink size={14} aria-hidden />

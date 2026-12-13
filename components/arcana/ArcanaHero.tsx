@@ -50,7 +50,7 @@ export default function ArcanaHero() {
           {/* The app's name and headline share one h1 (a plain one, so both
               spans keep their place in the stagger). */}
           <h1>
-            <motion.span variants={item} className="arcana-eyebrow block text-[13px]">
+            <motion.span variants={item} className="arcana-eyebrow block text-[0.8125rem]">
               <span aria-hidden className="animate-arcana-spark mr-2 inline-block text-arcana-star">✦</span>
               {arcanaHero.eyebrow}
               <span aria-hidden className="animate-arcana-spark ml-2 inline-block text-arcana-star" style={{ animationDelay: '1.2s' }}>✦</span>
@@ -59,7 +59,7 @@ export default function ArcanaHero() {
 
             <motion.span
               variants={item}
-              className="mt-5 block font-arcana-display text-5xl leading-[1.08] sm:text-6xl lg:text-[64px]"
+              className="mt-5 block font-arcana-display text-5xl leading-[1.08] sm:text-6xl lg:text-[4rem]"
             >
               {arcanaHero.headlineTop}
               <br />

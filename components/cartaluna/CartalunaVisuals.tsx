@@ -62,11 +62,11 @@ export function TableVisual() {
         </div>
       </div>
 
-      <ol className="cartaluna-panel mt-6 space-y-2.5 p-5 text-[13.5px] text-cartaluna-muted">
-        <li className="cartaluna-eyebrow mb-1 text-[10.5px]">Where the mat goes</li>
+      <ol className="cartaluna-panel mt-6 space-y-2.5 p-5 text-[0.84375rem] text-cartaluna-muted">
+        <li className="cartaluna-eyebrow mb-1 text-[0.65625rem]">Where the mat goes</li>
         {FINDING.map((step, i) => (
           <li key={step} className="flex items-center gap-3">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-cartaluna-gold/40 text-[11px] font-semibold text-cartaluna-gold">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-cartaluna-gold/40 text-[0.6875rem] font-semibold text-cartaluna-gold">
               {i + 1}
             </span>
             {step}
@@ -108,18 +108,18 @@ export function HandsVisual() {
                 <Icon size={20} aria-hidden />
               </span>
               <span className="mt-3 font-cartaluna-display text-lg text-cartaluna-text">{step.step}</span>
-              <span className="mt-1 text-[12px] leading-5 text-cartaluna-muted">{step.how}</span>
+              <span className="mt-1 text-[0.75rem] leading-5 text-cartaluna-muted">{step.how}</span>
             </motion.li>
           )
         })}
       </ol>
 
       <div className="cartaluna-panel p-5">
-        <p className="cartaluna-eyebrow flex items-center gap-2 text-[10.5px]">
+        <p className="cartaluna-eyebrow flex items-center gap-2 text-[0.65625rem]">
           <Gamepad2 size={14} aria-hidden />
           With controllers
         </p>
-        <dl className="mt-3 space-y-2 text-[13px]">
+        <dl className="mt-3 space-y-2 text-[0.8125rem]">
           {CONTROLLERS.map(row => (
             <div key={row.action} className="flex justify-between gap-4 border-t border-cartaluna-gold/10 pt-2 first:border-0 first:pt-0">
               <dt className="text-cartaluna-muted">{row.action}</dt>
@@ -161,18 +161,18 @@ export function MeaningVisual() {
         transition={{ duration: 0.6, delay: reduced ? 0 : 1.1, ease: EASE }}
         className="cartaluna-panel w-full max-w-[280px] p-5"
       >
-        <p className="cartaluna-eyebrow text-[10.5px]">{m.position}</p>
-        <p className="mt-1 text-[12.5px] italic text-cartaluna-faint">{m.asks}</p>
+        <p className="cartaluna-eyebrow text-[0.65625rem]">{m.position}</p>
+        <p className="mt-1 text-[0.78125rem] italic text-cartaluna-faint">{m.asks}</p>
         <p className="mt-3 font-cartaluna-display text-xl text-cartaluna-text">
-          {m.card} <span className="text-[14px] text-cartaluna-muted">· {m.orientation}</span>
+          {m.card} <span className="text-[0.875rem] text-cartaluna-muted">· {m.orientation}</span>
         </p>
         <ul className="mt-2.5 flex flex-wrap gap-1.5">
           {m.keywords.map(word => (
-            <li key={word} className="cartaluna-chip px-2.5 py-0.5 text-[11px]">{word}</li>
+            <li key={word} className="cartaluna-chip px-2.5 py-0.5 text-[0.6875rem]">{word}</li>
           ))}
         </ul>
-        <p className="mt-3 text-[13px] leading-6 text-cartaluna-muted">{m.read}</p>
-        <p className="mt-3 border-t border-cartaluna-gold/15 pt-3 font-cartaluna-display text-[14px] italic leading-6 text-cartaluna-moon">
+        <p className="mt-3 text-[0.8125rem] leading-6 text-cartaluna-muted">{m.read}</p>
+        <p className="mt-3 border-t border-cartaluna-gold/15 pt-3 font-cartaluna-display text-[0.875rem] italic leading-6 text-cartaluna-moon">
           {m.question}
         </p>
       </motion.div>
@@ -250,8 +250,8 @@ export function SpreadsVisual() {
           className="cartaluna-panel p-3.5"
         >
           <SpreadSketchSvg spread={spread} />
-          <p className="mt-2.5 font-cartaluna-display text-[15px] leading-tight text-cartaluna-text">{spread.name}</p>
-          <p className="mt-0.5 text-[11.5px] text-cartaluna-faint">
+          <p className="mt-2.5 font-cartaluna-display text-[0.9375rem] leading-tight text-cartaluna-text">{spread.name}</p>
+          <p className="mt-0.5 text-[0.71875rem] text-cartaluna-faint">
             {spread.slots.length} {spread.slots.length === 1 ? 'card' : 'cards'}
           </p>
         </motion.li>
@@ -263,8 +263,8 @@ export function SpreadsVisual() {
         transition={{ duration: 0.5, delay: reduced ? 0 : 0.24, ease: EASE }}
         className="flex flex-col justify-center rounded-[16px] border border-dashed border-cartaluna-gold/45 p-3.5"
       >
-        <p className="font-cartaluna-display text-[15px] text-cartaluna-glow">{cartalunaCustomSpread.name}</p>
-        <p className="mt-1 text-[11.5px] leading-[1.15rem] text-cartaluna-muted">{cartalunaCustomSpread.summary}</p>
+        <p className="font-cartaluna-display text-[0.9375rem] text-cartaluna-glow">{cartalunaCustomSpread.name}</p>
+        <p className="mt-1 text-[0.71875rem] leading-[1.15rem] text-cartaluna-muted">{cartalunaCustomSpread.summary}</p>
       </motion.li>
     </ul>
   )
@@ -309,15 +309,15 @@ export function SurroundingsVisual() {
               )}
             </div>
             <div className="bg-cartaluna-card/90 px-3.5 py-2.5">
-              <p className="font-cartaluna-display text-[15px] text-cartaluna-text">{place.name}</p>
-              {place.note && <p className="text-[11.5px] text-cartaluna-faint">{place.note}</p>}
+              <p className="font-cartaluna-display text-[0.9375rem] text-cartaluna-text">{place.name}</p>
+              {place.note && <p className="text-[0.71875rem] text-cartaluna-faint">{place.note}</p>}
             </div>
           </li>
         ))}
       </ul>
 
       <div className="cartaluna-panel p-5">
-        <p className="cartaluna-eyebrow text-[10.5px]">Seven card backs</p>
+        <p className="cartaluna-eyebrow text-[0.65625rem]">Seven card backs</p>
         <ul className="mt-3.5 flex flex-wrap gap-2.5">
           {cartalunaBacks.map(back => (
             <li key={back.id} title={back.name}>
@@ -329,7 +329,7 @@ export function SurroundingsVisual() {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-[12px] leading-5 text-cartaluna-faint">
+        <p className="mt-3 text-[0.75rem] leading-5 text-cartaluna-faint">
           The deck’s own 1909 roses and lilies, or Celestial, Botanical, Sacred geometry, Minimal, Neon circuit and Winter.
         </p>
       </div>

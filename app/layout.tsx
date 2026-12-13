@@ -3,7 +3,6 @@ import { Cormorant_Garamond, Josefin_Sans, Nunito_Sans } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
 import { MotionPreferenceProvider } from '@/hooks/useMotionPreference'
-import KofiWidget from '@/components/KofiWidget'
 import { Analytics } from '@vercel/analytics/next'
 import { PAGES } from '@/lib/routes'
 import { FOUNDER, ORG_NAME, SITE_NAME, SITE_URL } from '@/lib/site'
@@ -83,6 +82,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
+        {/* The reader's text size and motion choice (accessibility panel), applied before first paint */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var s=localStorage.getItem('screensage:text-size');if(s)document.documentElement.style.setProperty('--user-font-size',s);if(localStorage.getItem('screensage:motion')==='off')document.documentElement.setAttribute('data-reduced-motion','')}catch(e){}`,
+          }}
+        />
         <Script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-5V74DNE51Q"
@@ -101,7 +106,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MotionPreferenceProvider>
           {children}
         </MotionPreferenceProvider>
-        <KofiWidget />
         <Analytics />
       </body>
     </html>

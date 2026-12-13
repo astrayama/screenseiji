@@ -8,10 +8,10 @@ const CLASSES: LegalDocumentClasses = {
   title: cn(PAGE_TITLE, 'mt-4 text-5xl leading-[1.1] sm:text-6xl'),
   effective: 'mt-4 text-sm text-plum-500',
   sectionTitle: 'font-display text-3xl font-medium leading-tight text-plum-900',
-  paragraph: 'mt-3 text-[15px] leading-7 text-plum-700',
+  paragraph: 'mt-3 text-[0.9375rem] leading-7 text-plum-700',
   link: cn(TEXT_LINK, 'break-words'),
   aside: cn(CARD, 'mt-14 flex flex-wrap items-center justify-between gap-4 p-6'),
-  asidePrompt: 'text-[15px] text-plum-700',
+  asidePrompt: 'text-[0.9375rem] text-plum-700',
   asideLink: BUTTON_OUTLINE,
 }
 

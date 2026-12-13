@@ -15,7 +15,7 @@ export default function CartalunaHelp() {
       </div>
 
       <h3 className="mt-16 text-center font-cartaluna-display text-2xl text-cartaluna-text">Still have a question?</h3>
-      <p className="mt-2 text-center text-[14px] text-cartaluna-muted">
+      <p className="mt-2 text-center text-[0.875rem] text-cartaluna-muted">
         Carta Luna is in beta, and every note from a reading helps.
       </p>
       <div className="mt-8">

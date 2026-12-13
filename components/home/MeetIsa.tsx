@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
 import { Sparkle } from '@/components/brand/SkyArt'
 import Fit from '@/components/home/Fit'
-import { BUTTON_OUTLINE, CONTAINER, EYEBROW, H2, TAG, TEXT_LINK } from '@/components/ui'
+import { BUTTON_OUTLINE, CONTAINER, H2, TAG, TEXT_LINK } from '@/components/ui'
 import { socialLinks } from '@/lib/data'
 import { meetIsa } from '@/lib/home-content'
 import type { Quest } from '@/lib/side-quests/parse'
@@ -40,19 +40,18 @@ export default function MeetIsa({ quest }: { quest?: Quest }) {
         </div>
 
         <div>
-          <p className={EYEBROW}>{meetIsa.eyebrow}</p>
-          <h2 id="meet-isa-title" className={cn(H2, 'mt-3')}>{meetIsa.title}</h2>
+          <h2 id="meet-isa-title" className={H2}>{meetIsa.title}</h2>
         </div>
 
         <div className="col-span-2 lg:col-span-1 lg:col-start-2">
-          <p className="text-base leading-7 text-plum-700 sm:text-[17px] sm:leading-[1.75]">
+          <p className="max-w-[65ch] text-base leading-7 text-plum-700 sm:text-[1.0625rem] sm:leading-[1.75]">
             <Fit short={meetIsa.short} long={meetIsa.lead} />
           </p>
 
           {quest && (
             <a
               href="/side-quests"
-              className="group mt-6 flex items-center gap-4 rounded-2xl border border-white bg-cloud p-4 shadow-card transition-transform hover:-translate-y-0.5 sm:px-5"
+              className="group lift mt-6 flex max-w-[65ch] items-center gap-4 rounded-2xl bg-cloud p-4 shadow-card sm:px-5"
             >
               <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blush/70 text-plum-700">
                 <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
@@ -75,7 +74,7 @@ export default function MeetIsa({ quest }: { quest?: Quest }) {
             <a href="/about" className={BUTTON_OUTLINE}>
               {meetIsa.more}
             </a>
-            <a href={kofi.href} target="_blank" rel="me noopener noreferrer" className={cn(TEXT_LINK, 'text-[15px]')}>
+            <a href={kofi.href} target="_blank" rel="me noopener noreferrer" className={cn(TEXT_LINK, 'inline-flex min-h-11 items-center text-[0.9375rem]')}>
               <Fit short={meetIsa.supportShort} long={meetIsa.support} />
             </a>
           </div>

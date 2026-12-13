@@ -12,7 +12,7 @@ export default function CartalunaFooter() {
         Carta Luna
         <span className="text-cartaluna-faint">, an app by Screen Sage Studios</span>
       </p>
-      <nav className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] font-medium text-cartaluna-muted">
+      <nav className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[0.8125rem] font-medium text-cartaluna-muted">
         <a href={cartalunaLinks.appUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
           Open Carta Luna ↗
         </a>
@@ -26,7 +26,7 @@ export default function CartalunaFooter() {
         </a>
         <Link href="/" className="transition-colors hover:text-cartaluna-glow">Screen Sage</Link>
       </nav>
-      <p className="mt-4 text-[13px] text-cartaluna-faint">
+      <p className="mt-4 text-[0.8125rem] text-cartaluna-faint">
         More from Screen Sage Studios:{' '}
         <Link href="/apps/arcana" className="font-medium text-cartaluna-muted transition-colors hover:text-cartaluna-text">
           Arcana

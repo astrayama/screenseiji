@@ -5,7 +5,7 @@ import { useInView } from '@/hooks/useInView'
 import { cn } from '@/lib/utils'
 import { philosophyItems } from '@/lib/data'
 import Collapsible from '@/components/Collapsible'
-import { EYEBROW, H2 } from '@/components/ui'
+import { H2 } from '@/components/ui'
 
 function PhilosophyPanel({
   symbol, title, body, index,
@@ -75,11 +75,10 @@ export default function Philosophy({ className }: { className?: string }) {
     >
       {/* Left: heading + brand story */}
       <div>
-        <p className={EYEBROW}>The Philosophy</p>
-        <h2 id="philosophy" className={cn(H2, 'mt-3 scroll-mt-28')}>
-          0 = 1 = ∞
+        <h2 id="philosophy" className={cn(H2, 'scroll-mt-28')}>
+          <span className="sr-only">The philosophy: </span>0 = 1 = ∞
         </h2>
-        <p className="mt-6 text-[15px] leading-7 text-plum-700">
+        <p className="mt-6 text-[0.9375rem] leading-7 text-plum-700">
           The equation is shorthand for one idea: nothingness, the self, and infinity are the same thing seen from three sides. The three panels take each one in turn.
         </p>
         <div

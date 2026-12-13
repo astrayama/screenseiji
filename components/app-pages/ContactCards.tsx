@@ -52,7 +52,7 @@ function Card({ card, index, classes }: { card: ContactCard; index: number; clas
       </span>
       <p className={cn('mt-4 text-xl', classes.title)}>{card.title}</p>
       <p className={cn('mt-1 text-sm font-bold', classes.value)}>{card.value}</p>
-      <p className={cn('mt-2 text-[13px] leading-6', classes.note)}>{card.note}</p>
+      <p className={cn('mt-2 text-[0.8125rem] leading-6', classes.note)}>{card.note}</p>
     </a>
   )
 }

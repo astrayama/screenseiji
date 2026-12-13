@@ -8,7 +8,7 @@ export default function ArcanaFooter() {
         <span aria-hidden className="text-arcana-star">✦</span> Arcana
         <span className="text-arcana-faint">, an app by Screen Sage Studios</span>
       </p>
-      <nav className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] font-semibold text-arcana-muted">
+      <nav className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[0.8125rem] font-semibold text-arcana-muted">
         <Link href="/apps/arcana" className="transition-colors hover:text-arcana-text">Arcana</Link>
         <Link href="/apps/arcana/support" className="transition-colors hover:text-arcana-text">Support</Link>
         <Link href="/apps/arcana/privacy" className="transition-colors hover:text-arcana-text">Privacy</Link>
@@ -20,7 +20,7 @@ export default function ArcanaFooter() {
         </a>
         <Link href="/" className="transition-colors hover:text-arcana-purple-soft">Screen Sage</Link>
       </nav>
-      <p className="mt-4 text-[13px] text-arcana-faint">
+      <p className="mt-4 text-[0.8125rem] text-arcana-faint">
         More from Screen Sage Studios:{' '}
         <Link href="/apps/anicca" className="font-semibold text-arcana-muted transition-colors hover:text-arcana-text">
           Anicca

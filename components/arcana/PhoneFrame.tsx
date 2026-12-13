@@ -71,11 +71,11 @@ export default function PhoneFrame({ children, className, crop, tab, label }: Ph
           <div className="pointer-events-none absolute inset-0 z-0 opacity-35" style={STARFIELD} />
 
           {/* Status bar */}
-          <div className="relative z-[4] flex flex-none items-center justify-between px-[30px] pb-1 pt-4 text-[15px] font-semibold">
+          <div className="relative z-[4] flex flex-none items-center justify-between px-[30px] pb-1 pt-4 text-[0.9375rem] font-semibold">
             <span>9:41</span>
             <div className="absolute left-1/2 top-[13px] h-[34px] w-[118px] -translate-x-1/2 rounded-[20px] bg-black" />
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] tracking-[2px]">•••</span>
+              <span className="text-[0.6875rem] tracking-[2px]">•••</span>
               <span className="relative h-[11px] w-6 rounded-[3px] border border-white/50">
                 <span className="absolute bottom-[1.5px] left-[1.5px] top-[1.5px] w-[13px] rounded-[1.5px] bg-arcana-text" />
               </span>

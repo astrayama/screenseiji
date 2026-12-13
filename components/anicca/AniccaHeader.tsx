@@ -41,7 +41,7 @@ export default function AniccaHeader() {
           <span className="transition-opacity duration-300 group-hover:opacity-75">Anicca</span>
         </Link>
 
-        <nav aria-label="Anicca" className="flex items-center gap-4 text-[13px] font-semibold text-anicca-body sm:gap-7">
+        <nav aria-label="Anicca" className="flex items-center gap-4 text-[0.8125rem] font-semibold text-anicca-body sm:gap-7">
           {LINKS.map(link => {
             const active = pathname === link.href
             return (

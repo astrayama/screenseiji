@@ -3,7 +3,7 @@
 import { FormEvent, useId, useState } from 'react'
 import { Send } from 'lucide-react'
 import { postForm } from '@/lib/postForm'
-import { FIELD, FORM_ERROR, LABEL, PRIMARY_BUTTON } from '@/components/formStyles'
+import { FIELD, FIELD_HINT, FORM_ERROR, LABEL, PRIMARY_BUTTON } from '@/components/formStyles'
 import Honeypot from '@/components/Honeypot'
 
 export default function WaitlistForm({ appId, appName }: { appId: string; appName: string }) {
@@ -51,6 +51,7 @@ export default function WaitlistForm({ appId, appName }: { appId: string; appNam
       <div className="flex flex-col gap-2">
         <label htmlFor={`${id}-email`} className={LABEL}>Email</label>
         <input id={`${id}-email`} required type="email" autoComplete="email" value={form.email} onChange={set('email')} className={FIELD} placeholder="you@example.com" />
+        <p id={`${id}-email-hint`} className={FIELD_HINT}>Enter an email like you@example.com.</p>
       </div>
       {error && (
         <p role="alert" className={FORM_ERROR}>{error}</p>

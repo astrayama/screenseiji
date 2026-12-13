@@ -2,7 +2,6 @@
 // Isa is credited by first name only.
 
 export const about = {
-  eyebrow: 'About',
   title: 'About Screen Sage Studios',
   lead:
     'Screen Sage Studios is a one-person studio by Isa. It mixes spirituality, science, and story for seekers who come to inner work through anime, games, and metaphysics.',

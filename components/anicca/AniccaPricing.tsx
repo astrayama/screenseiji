@@ -36,7 +36,7 @@ export default function AniccaPricing() {
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-anicca-lavender/25 text-anicca-violet">
                     <Icon size={19} strokeWidth={1.75} />
                   </span>
-                  <h3 className="mt-3 text-[15px] font-bold text-anicca-ink">{p.title}</h3>
+                  <h3 className="mt-3 text-[0.9375rem] font-bold text-anicca-ink">{p.title}</h3>
                   <p className="mt-1.5 text-sm leading-6 text-anicca-muted">{p.body}</p>
                 </div>
               )
@@ -78,7 +78,7 @@ export default function AniccaPricing() {
                 <span className="font-anicca-display text-4xl text-anicca-ink">{plan.price}</span>
                 {plan.cadence && <span className="text-sm font-semibold text-anicca-muted">{plan.cadence}</span>}
               </p>
-              <p className="mt-1 text-[13px] font-semibold text-anicca-violet-deep">
+              <p className="mt-1 text-[0.8125rem] font-semibold text-anicca-violet-deep">
                 {plan.yearly ?? 'No subscription needed'}
               </p>
               <ul className="mt-6 space-y-3 border-t border-anicca-lavender/40 pt-6">

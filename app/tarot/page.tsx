@@ -1,5 +1,5 @@
 import SiteShell from '@/components/SiteShell'
-import { CARD, CONTAINER, H3, PAGE_EYEBROW, PAGE_TITLE, PAGE_TITLE_SIZE, SECTION_TITLE, TEXT_LINK } from '@/components/ui'
+import { CARD, CONTAINER, H3, PAGE_TITLE, PAGE_TITLE_SIZE, SECTION_TITLE, TEXT_LINK } from '@/components/ui'
 import JsonLd from '@/components/JsonLd'
 import SiteFaq from '@/components/SiteFaq'
 import Readings from '@/components/tarot/Readings'
@@ -21,7 +21,6 @@ export default function TarotPage() {
       <main className="pb-24 pt-32 sm:pt-40">
         <header className={CONTAINER}>
           <div className="max-w-3xl">
-            <p className={PAGE_EYEBROW}>{tarotIntro.eyebrow}</p>
             <h1 className={PAGE_TITLE} style={PAGE_TITLE_SIZE}>{tarotIntro.title}</h1>
             {tarotIntro.lead.map(paragraph => (
               <p key={paragraph} className="mt-6 text-base leading-8 text-plum-700 sm:text-lg">{paragraph}</p>
@@ -47,7 +46,7 @@ export default function TarotPage() {
               return (
                 <li key={app.id} className={cn(CARD, 'flex flex-col gap-2 p-6')}>
                   <h3 className={H3}>{app.name}</h3>
-                  <p className="flex-1 text-[15px] leading-6 text-plum-700">{app.summary}</p>
+                  <p className="flex-1 text-[0.9375rem] leading-6 text-plum-700">{app.summary}</p>
                   {app.href && (
                     <a
                       href={app.href}
